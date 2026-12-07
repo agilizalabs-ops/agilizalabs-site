@@ -830,7 +830,7 @@ const itensFaixa = [
         gap: 0.45rem;
       }
 
-      .lk-hora {
+      .lk-horas :global(.lk-hora) {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -846,7 +846,7 @@ const itensFaixa = [
         transition: border-color 0.18s, background-color 0.18s, color 0.18s, transform 0.18s;
       }
 
-      .lk-hora small {
+      .lk-horas :global(.lk-hora small) {
         font-family: var(--lk-mono);
         font-size: 0.64rem;
         letter-spacing: 0.06em;
@@ -854,22 +854,22 @@ const itensFaixa = [
         color: var(--lk-muted);
       }
 
-      .lk-hora strong {
+      .lk-horas :global(.lk-hora strong) {
         font-size: 1.02rem;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
         color: var(--lk-lima);
       }
 
-      .lk-hora:hover {
+      .lk-horas :global(.lk-hora:hover) {
         border-color: var(--lk-lima);
         background: var(--lk-lima);
         color: #080b0d;
         transform: translateY(-1px);
       }
 
-      .lk-hora:hover small,
-      .lk-hora:hover strong {
+      .lk-horas :global(.lk-hora:hover small),
+      .lk-horas :global(.lk-hora:hover strong) {
         color: #080b0d;
       }
 
@@ -1389,7 +1389,7 @@ const itensFaixa = [
           animation: none !important;
         }
         .lk-card,
-        .lk-hora,
+        .lk-horas :global(.lk-hora),
         .lk-seta,
         .lk-frente-seta,
         .lk-canto {
