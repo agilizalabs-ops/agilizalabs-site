@@ -56,6 +56,7 @@ A posição no Google ninguém controla: não prometa primeiro lugar.
 ## Projetos no ar
 - Nova FM 87,5: site e app Android da rádio de ${site.cidade} (novafmsbs.com.br).
 - Portal de notícias da Nova FM (portalnovafmsbs.com.br).
+- ASP São Bento do Sul (aspsbs.com.br): portal institucional da Associação dos Servidores Públicos Municipais, com busca de 107 convênios por categoria e bairro, favoritos, eventos, notícias, simulador de mensalidade e pré-cadastro on-line.
 - Robô de notícias com IA do Jornal Liberdade: busca notícias oficiais da região, escreve a matéria e manda para a redação aprovar.
 
 ## Dúvidas frequentes

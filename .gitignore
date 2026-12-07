@@ -26,3 +26,7 @@ pnpm-debug.log*
 # segredos locais do Cloudflare
 .dev.vars
 .wrangler/
+
+# ferramentas locais (perfil do Chrome do taste-skill, capturas, preview)
+.taste-skill/
+.claude/

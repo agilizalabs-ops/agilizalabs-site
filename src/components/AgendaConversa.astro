@@ -3,6 +3,7 @@
 // (o montador do plano, o fechamento da página e o chat). Se a agenda não carregar, o link original (WhatsApp) segue valendo.
 // Fluxo: sugestão do horário mais próximo -> ou um dia no calendário (seg a sex) -> horário -> formato e dados -> confirmar.
 import { textoAceite } from '../data/conteudo';
+import { linkWhatsApp } from '../config';
 ---
 
 <agenda-conversa>
@@ -25,7 +26,7 @@ import { textoAceite } from '../data/conteudo';
         </div>
         <div data-falhou hidden class="space-y-3">
           <p data-falhou-texto class="text-grafite"></p>
-          <a data-whatsapp class="botao-principal" href="#" target="_blank" rel="noopener">Combinar pelo WhatsApp</a>
+          <a data-whatsapp class="botao-principal" href={linkWhatsApp()} target="_blank" rel="noopener">Combinar pelo WhatsApp</a>
         </div>
 
         <form id="agenda-form" data-form hidden class="space-y-7" novalidate>
@@ -90,8 +91,8 @@ import { textoAceite } from '../data/conteudo';
           <p data-pronto-texto class="text-lg capitalize-first"></p>
           <p class="text-grafite">O Carlos te chama no WhatsApp para confirmar.</p>
           <div class="flex flex-col gap-2 sm:flex-row">
-            <a data-google class="botao-principal" target="_blank" rel="noopener" href="#">Adicionar à minha agenda</a>
-            <a data-ics class="botao-secundario" download="conversa-agiliza.ics" href="#">Baixar para o celular</a>
+            <a data-google class="botao-principal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/">Adicionar à minha agenda</a>
+            <a data-ics class="botao-secundario" download="conversa-agiliza.ics" href={linkWhatsApp()}>Baixar para o celular</a>
           </div>
         </div>
       </div>
@@ -207,7 +208,7 @@ import { textoAceite } from '../data/conteudo';
         const gatilho = (e.target as Element).closest<HTMLElement>('[data-abrir-agenda]');
         if (!gatilho) return;
         e.preventDefault();
-        this.abrir(gatilho.dataset.plano ?? '', (gatilho as HTMLAnchorElement).href);
+        this.abrir(gatilho.dataset.plano ?? '', (gatilho as HTMLAnchorElement).href, gatilho.dataset.inicio ?? '');
       });
       $(this, '[data-fechar]').addEventListener('click', () => this.dialogo.close());
       this.dialogo.addEventListener('click', (e) => e.target === this.dialogo && this.dialogo.close());
@@ -228,17 +229,17 @@ import { textoAceite } from '../data/conteudo';
       pelaUrl();
     }
 
-    private async abrir(plano: string, linkReserva: string) {
+    private async abrir(plano: string, linkReserva: string, inicioDesejado = '') {
       this.plano = plano;
-      $(this, '[data-plano]').textContent = plano ? `Seu plano: ${plano}` : '15 minutos para ver como ficaria o seu site.';
+      $(this, '[data-plano]').textContent = plano ? `Seu plano: ${plano}` : '15 minutos para entender o cenário do seu negócio.';
       $<HTMLAnchorElement>(this, '[data-whatsapp]').href = linkReserva?.startsWith('https://wa.me') ? linkReserva : `https://wa.me/5547984182023`;
       for (const s of ['[data-form]', '[data-falhou]', '[data-pronto]', '[data-rodape]', '[data-etapa-dados]']) $(this, s).setAttribute('hidden', '');
       $(this, '[data-carregando]').removeAttribute('hidden');
       this.dialogo.showModal();
-      await this.carregar();
+      await this.carregar('', inicioDesejado);
     }
 
-    private async carregar(aviso = '') {
+    private async carregar(aviso = '', inicioDesejado = '') {
       try {
         const resposta = await fetch('/api/agenda/horarios');
         const dados = await resposta.json();
@@ -250,6 +251,16 @@ import { textoAceite } from '../data/conteudo';
         $(this, '[data-carregando]').setAttribute('hidden', '');
         this.form.removeAttribute('hidden');
         $(this, '[data-rodape]').removeAttribute('hidden');
+        if (inicioDesejado) {
+          for (const dia of this.dias.values()) {
+            const h = dia.horarios.find((item) => item.inicio === inicioDesejado);
+            if (h) {
+              this.abrirDia(dia.data, false);
+              this.escolher({ ...h, rotulo: `${dia.rotulo}, ${h.hora}` });
+              break;
+            }
+          }
+        }
       } catch (erro) {
         $(this, '[data-carregando]').setAttribute('hidden', '');
         $(this, '[data-falhou-texto]').textContent =

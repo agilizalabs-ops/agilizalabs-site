@@ -1,0 +1,294 @@
+---
+// Layout do site novo (dez/2026), montado com o kit da taste-skill copiado em public/assets.
+// O kit entra numa camada CSS própria ("kit"), entre a base e os utilitários do Tailwind:
+// assim ele manda nos elementos da página e os componentes antigos em Tailwind (agenda, chat) continuam iguais.
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/space-mono/400.css';
+import '../styles/global.css';
+import '../styles/visuais.css';
+import '../styles/experiencia.css';
+import logoClaro from '../assets/agiliza-labs-horizontal.svg?raw';
+import logoEscuro from '../assets/agiliza-labs-negativo.svg?raw';
+import { site, linkWhatsApp } from '../config';
+import { frentes } from '../data/frentes';
+import AgendaConversa from '../components/AgendaConversa.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Blocos JSON-LD extras desta página (Service, FAQPage...). O da empresa entra sempre. */
+  dadosExtras?: Record<string, unknown>[];
+  /** Momentos da taste-skill usados na página, para pré-carregar o módulo. */
+  momentos?: string[];
+  /** "void": página escura (preto e azul-petróleo), com o papel como faixa editorial. Padrão: claro. */
+  tema?: 'claro' | 'void';
+  /** Rótulo mono acima do fechamento (ex.: "07 · Próximo passo"). */
+  rotuloRodape?: string;
+}
+
+const { title, description, dadosExtras = [], momentos = [], tema = 'claro', rotuloRodape = 'Próximo passo' } = Astro.props;
+// Na home (void), o fechamento é o céu noturno do capítulo 06 continuando até o fim, com a aurora (src/scripts/aurora.ts).
+const classeRodape = tema === 'void' ? 'footer closing footer--dark chao-noite' : 'footer closing footer--dark ground-inverse';
+// Sem barra no fim (/sites), como os links e o sitemap; a home fica "/".
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), site.url).href;
+const imagem = new URL('/og-image.png?v=3', site.url).href;
+const acao = 'Agendar conversa';
+const linkAcao = linkWhatsApp('Oi, Carlos! Quero agendar uma conversa sobre o meu projeto.');
+
+const empresa = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#empresa`,
+  name: site.nome,
+  slogan: site.slogan,
+  description: 'Laboratório de tecnologia sob medida: sites, sistemas e apps, atendimento com IA no WhatsApp pela API oficial da Meta e presença no Google e na Meta para empresas de São Bento do Sul e região.',
+  url: site.url,
+  image: imagem,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
+  telephone: `+${site.whatsapp}`,
+  email: site.email,
+  taxID: site.cnpj,
+  address: { '@type': 'PostalAddress', addressLocality: site.cidade, addressRegion: site.uf, addressCountry: 'BR' },
+  areaServed: [
+    { '@type': 'City', name: 'São Bento do Sul' },
+    { '@type': 'City', name: 'Rio Negrinho' },
+    { '@type': 'City', name: 'Campo Alegre' },
+    { '@type': 'City', name: 'Mafra' },
+    { '@type': 'City', name: 'Joinville' },
+    { '@type': 'Country', name: 'Brasil' },
+  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
+  },
+  founder: { '@type': 'Person', name: 'Carlos Miguel Lisboa' },
+  sameAs: [`https://instagram.com/${site.instagram}`, site.facebook, site.googlePerfil],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços da Agiliza Labs',
+    itemListElement: frentes.map((f) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: f.nome, description: f.resumo, url: new URL(f.href, site.url).href },
+    })),
+  },
+};
+const dados = [empresa, ...dadosExtras];
+---
+
+<!doctype html>
+<html lang="pt-BR" data-tema={tema} data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- A ordem das camadas vem antes de qualquer CSS: o kit fica acima da base do Tailwind e abaixo dos utilitários. -->
+    <!-- O kit chega por @import (precisa da camada); o preload baixa os quatro em paralelo, sem esperar a cadeia. -->
+    <link rel="preload" href="/assets/system.css" as="style" />
+    <link rel="preload" href="/assets/ui/cards.css" as="style" />
+    <link rel="preload" href="/assets/layout/layout.css" as="style" />
+    <link rel="preload" href="/assets/icons/icon.css" as="style" />
+    <style is:inline>
+      @layer theme, base, kit, components, utilities;
+      @import url('/assets/system.css') layer(kit);
+      @import url('/assets/ui/cards.css') layer(kit);
+      @import url('/assets/layout/layout.css') layer(kit);
+      @import url('/assets/icons/icon.css') layer(kit);
+    </style>
+    <!-- O motion.css fica fora da camada: só mexe em hover e press de .btn, .link e cartões, e o verificador da skill procura o link. -->
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content={tema === 'void' ? '#080b0d' : '#f6f6f1'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="Agiliza Labs: Agilize o que te trava." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(dados)} />
+    <style is:inline>
+      :root {
+        --p-bg: #f6f6f1; --p-surface: #e9eae3; --p-ink: #0e1116; --p-muted: #565c6a;
+        --p-accent: #c6f135; --p-accent-ink: #0e1116; --p-action: #0e1116; --p-action-ink: #f6f6f1;
+        --p-inv-bg: #0e1116; --p-inv-surface: #1b1e22; --p-inv-ink: #f6f6f1; --p-inv-muted: #a3a9b6;
+        --p-inv-accent: #c6f135; --p-inv-accent-ink: #0e1116; --p-inv-action: #c6f135; --p-inv-action-ink: #0e1116;
+        --font-display: "Space Grotesk Variable", system-ui, sans-serif;
+        /* Space Grotesk é larga: o h1 do hero cabe em 3 linhas na coluna do split com a escala um pouco menor */
+        --ly-scale: 0.88;
+        --font-text: "Space Grotesk Variable", system-ui, sans-serif;
+        --display-weight: 500;
+        --display-tracking: -0.035em;
+        --display-tracking-xl: -0.04em;
+        --font-mono: "Space Mono", ui-monospace, monospace;
+        --petroleo: #063d3c; --petroleo-fundo: #04282a; --preto: #080b0d;
+      }
+      /* Tema void: o preto e o petróleo são a base, o papel vira a faixa editorial (ground-inverse). */
+      :root[data-tema="void"] {
+        --p-bg: #080b0d; --p-surface: #10191b; --p-ink: #f6f6f1; --p-muted: #9aa5a6;
+        --p-accent: #c6f135; --p-accent-ink: #080b0d; --p-action: #f6f6f1; --p-action-ink: #080b0d;
+        --p-inv-bg: #f6f6f1; --p-inv-surface: #e9eae3; --p-inv-ink: #0e1116; --p-inv-muted: #565c6a;
+        --p-inv-accent: #c6f135; --p-inv-accent-ink: #0e1116; --p-inv-action: #0e1116; --p-inv-action-ink: #f6f6f1;
+        color-scheme: dark;
+      }
+    </style>
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    {momentos.length > 0 && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+    {momentos.length > 0 && <link rel="modulepreload" href="/assets/moments/moments.js" />}
+    {momentos.length > 0 && <link rel="modulepreload" href="/assets/moments/lib.js" />}
+    {momentos.map((m) => <link rel="modulepreload" href={`/assets/moments/${m}/moment.js`} />)}
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Pular para o conteúdo</a>
+        <a class="nav__logo logo-agiliza" href="/#top" aria-label="Agiliza Labs, início"><Fragment set:html={tema === 'void' ? logoEscuro : logoClaro} /></a>
+        <nav class="nav__links" aria-label="Principal">
+          <div class="nav__item">
+            <a class="nav__link" href="/#frentes">Soluções <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <div class="menu-col span-3">
+                  <p class="t-label">Construir</p>
+                  {frentes.slice(0, 2).map((f) => <a href={f.href}>{f.nome}<span>{f.linhaMenu}</span></a>)}
+                </div>
+                <div class="menu-col span-3">
+                  <p class="t-label">Atender e vender</p>
+                  {frentes.slice(2).map((f) => <a href={f.href}>{f.nome}<span>{f.linhaMenu}</span></a>)}
+                </div>
+                <a class="menu-card span-3 start-10" href="/#projetos">
+                  <div class="panel"><img class="frame__img" src="/og-image.png" alt="Marca da Agiliza Labs em fundo escuro" loading="lazy" decoding="async" /></div>
+                  <span class="t-card">Trabalhos em produção</span>
+                  <span class="t-small muted">Sites, portais e apps no ar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nav__item"><a class="nav__link" href="/#projetos">Projetos</a></div>
+          <div class="nav__item"><a class="nav__link" href="/#sobre">Sobre</a></div>
+          <div class="nav__item"><a class="nav__link" href="/#duvidas">Dúvidas</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary" data-abrir-agenda data-plano="Conversa pelo site" href={linkAcao}>{acao}</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <slot />
+    </main>
+
+    <footer class={classeRodape} id="contato" data-capitulo data-atmosfera={tema === 'void' ? '1' : undefined} aria-labelledby="close-h">
+      {tema === 'void' && (
+        <div class="ceu" aria-hidden="true">
+          <canvas class="ceu__estrelas" data-poeira="ceu"></canvas>
+          <canvas class="ceu__aurora" data-aurora></canvas>
+        </div>
+      )}
+      <div class="wrap fim">
+        {tema === 'void' && <p class="cap__n t-mono">{rotuloRodape}</p>}
+        <div class="fim__linha">
+          <h2 id="close-h" class="fim__titulo">Boas ideias merecem uma estrutura à altura.</h2>
+          <div class="fim__acao">
+            <p class="t-lead">Conte o que você está imaginando. Podemos começar por uma conversa de 15 minutos, por vídeo ou no WhatsApp.</p>
+            <a class="btn btn--primary fim__btn" data-abrir-agenda data-plano="Conversa pelo site" data-cursor="Conversar" href={linkAcao}>Vamos conversar<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+            <p class="fim__nota t-mono"><span class="vagas__ponto" aria-hidden="true"></span>Resposta no WhatsApp em até 4 horas úteis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Letreiro: o nome em contorno, rolando devagar; com o mouse, o trecho embaixo do cursor acende -->
+      <div class="letreiro" aria-hidden="true" data-letreiro>
+        {['letreiro__contorno', 'letreiro__luz'].map((camada) => (
+          <div class={`letreiro__camada ${camada}`}>
+            <div class="letreiro__faixa">
+              {[0, 1].map(() => (
+                <span class="letreiro__grupo"><span><b>agiliza</b> labs</span><i>✳</i><span>agilize o que te trava</span><i>✳</i></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="wrap">
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-4 stack-4">
+              <p class="footer__lede">{site.slogan} Tecnologia sob medida feita em {site.cidade}.</p>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Soluções</h3>
+              <ul>{frentes.map((f) => <li><a href={f.href}>{f.nomeCurto}</a></li>)}</ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Empresa</h3>
+              <ul>
+                <li><a href="/#projetos">Projetos</a></li>
+                <li><a href="/#sobre">Sobre</a></li>
+                <li><a href="/#camadas">Como construímos</a></li>
+                <li><a href="/#duvidas">Dúvidas</a></li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Contato</h3>
+              <ul>
+                <li><a href={linkWhatsApp()}>WhatsApp</a></li>
+                <li><a href={`https://instagram.com/${site.instagram}`}>Instagram</a></li>
+                <li><a href={`mailto:${site.email}`}>E-mail</a></li>
+                <li>{site.horario}</li>
+              </ul>
+            </div>
+            <div class="span-2 footer__col">
+              <h3>Onde</h3>
+              <ul>
+                <li>{site.cidade}, {site.uf}</li>
+                <li>Rio Negrinho e Campo Alegre</li>
+                <li>Todo o Brasil por vídeo</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer__legal">
+            <span>&copy; {new Date().getFullYear()} {site.nome} · CNPJ {site.cnpj} · <a href="/privacidade">Privacidade</a></span>
+            <slot name="creditos" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <AgendaConversa />
+
+    <script type="module" src="/assets/system.js" is:inline></script>
+    <script type="module" src="/assets/motion/motion.js" is:inline></script>
+    <script type="module" src="/assets/layout/layout.js" is:inline></script>
+    <script>
+      import { iniciarCursor } from '../scripts/cursor';
+      import { iniciarLetreiro } from '../scripts/letreiro';
+      import { iniciarPoeira } from '../scripts/poeira';
+      import { iniciarAurora } from '../scripts/aurora';
+      iniciarCursor();
+      iniciarLetreiro();
+      iniciarPoeira();
+      iniciarAurora();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* O logo da marca no lugar da marca sorteada pelo kit: SVG com contorno, altura fixa. */
+  .logo-agiliza { display: inline-flex; align-items: center; }
+  .logo-agiliza > svg { height: 28px; width: auto; display: block; }
+  @media (max-width: 639px) { .logo-agiliza > svg { height: 24px; } }
+</style>

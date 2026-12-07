@@ -1,0 +1,67 @@
+---
+// 05 · A experiência: seis coisas que dá para construir. Passar o mouse (ou tocar, ou usar as setas) troca o
+// visual ao lado. Abas acessíveis; o comportamento fica em src/scripts/experiencia.ts.
+import Revelar from './Revelar.astro';
+import ConversaZap from '../visuais/ConversaZap.astro';
+import Painel from '../visuais/Painel.astro';
+import ResultadoBusca from '../visuais/ResultadoBusca.astro';
+import TelasApp from '../visuais/TelasApp.astro';
+import { robo, origens } from '../../data/visuais';
+import appAoVivo from '../../assets/projetos/aovivo.png';
+import appNoticias from '../../assets/projetos/noticias.png';
+
+const agenda = [
+  { sub: 'Quinta, 09:00', titulo: 'Avaliação · Marina', estado: 'Confirmado', ok: true },
+  { sub: 'Quinta, 10:30', titulo: 'Retorno · João', estado: 'Lembrete enviado' },
+  { sub: 'Quinta, 14:00', titulo: 'Pedido 214 · retirada', estado: 'Separado', ok: true },
+  { sub: 'Sexta, 08:30', titulo: 'Orçamento · Pedro', estado: 'Aguardando' },
+];
+
+const itens = [
+  { id: 'busca', titulo: 'Ser encontrado por quem procura na sua cidade', texto: 'Site rápido, Google Perfil completo e dados que as buscas com IA leem para saber o que você faz e onde.', href: '/sites', link: 'Ver sites' },
+  { id: 'zap', titulo: 'Responder no WhatsApp a qualquer hora', texto: 'Um atendente com IA na API oficial da Meta responde, agenda e passa a conversa para você quando precisa de gente.', href: '/atendimento-whatsapp', link: 'Ver atendimento' },
+  { id: 'app', titulo: 'Ter um aplicativo com a sua marca', texto: 'Como o da Nova FM: a rádio ao vivo, as notícias e os prêmios no celular de quem ouve.', href: '/sistemas', link: 'Ver apps' },
+  { id: 'robo', titulo: 'Tirar a tarefa repetida da mão da equipe', texto: 'No Jornal Liberdade, a IA lê os sites oficiais e escreve a matéria. A redação só revisa e aprova.', href: '/sistemas', link: 'Ver automações' },
+  { id: 'origem', titulo: 'Saber de onde veio cada cliente', texto: 'Anúncios no Google e na Meta medidos do clique até a conversa no WhatsApp.', href: '/google-e-meta', link: 'Ver presença' },
+  { id: 'agenda', titulo: 'Organizar agenda e pedidos num painel só', texto: 'Um sistema feito para a sua rotina, no lugar da planilha e do caderno.', href: '/sistemas', link: 'Ver sistemas' },
+];
+---
+
+<section class="cap cap-possibilidades" id="possibilidades" data-capitulo data-atmosfera="0.5" aria-labelledby="possibilidades-h">
+  <div class="wrap">
+    <header class="cap__cabeca">
+      <p class="cap__n t-mono">05 · A experiência</p>
+      <Revelar id="possibilidades-h" texto="Seis coisas que dá para construir a partir de uma conversa." />
+    </header>
+
+    <div class="possib">
+      <div class="possib__lista" role="tablist" aria-orientation="vertical" aria-label="Possibilidades" data-possibilidades>
+        {itens.map((it, i) => (
+          <button type="button" role="tab" class="possib__aba" id={`aba-${it.id}`} aria-controls={`painel-${it.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="possib__n t-mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="possib__titulo">{it.titulo}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="possib__palco visual-claro">
+        {itens.map((it, i) => (
+          <div class="possib__painel" role="tabpanel" id={`painel-${it.id}`} aria-labelledby={`aba-${it.id}`} hidden={i !== 0}>
+            <div class="possib__visual">
+              {it.id === 'busca' && <ResultadoBusca />}
+              {it.id === 'zap' && <ConversaZap grande />}
+              {it.id === 'app' && <TelasApp telas={[appAoVivo, appNoticias]} descricao="Telas do app da Nova FM: rádio ao vivo e notícias" />}
+              {it.id === 'robo' && <Painel titulo="Robô de notícias" hora="Hoje, 14:00" descricao="Painel do robô de notícias com matérias aguardando aprovação da redação" itens={robo} />}
+              {it.id === 'origem' && <Painel titulo="Conversas de hoje" hora="Origem" descricao="Painel com a origem de cada conversa que chegou no WhatsApp" itens={origens} />}
+              {it.id === 'agenda' && <Painel titulo="Agenda da semana" hora="Exemplo" descricao="Painel de exemplo com a agenda e os pedidos da semana" itens={agenda} />}
+            </div>
+            <div class="possib__legenda">
+              <p>{it.texto}</p>
+              <a class="link" href={it.href} data-cursor="Explorar">{it.link}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

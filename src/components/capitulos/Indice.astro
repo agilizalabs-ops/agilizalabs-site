@@ -1,0 +1,20 @@
+---
+// Índice fixo dos capítulos, à direita, só no desktop. O capítulo na tela acende em lima.
+interface Props {
+  capitulos: { id: string; nome: string }[];
+}
+const { capitulos } = Astro.props;
+---
+
+<nav class="indice" data-indice aria-label="Capítulos da página">
+  <ol>
+    {capitulos.map((c, i) => (
+      <li>
+        <a href={`#${c.id}`} data-cursor="Ir">
+          <span class="indice__n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="indice__nome">{c.nome}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

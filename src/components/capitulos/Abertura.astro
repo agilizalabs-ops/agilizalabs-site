@@ -1,0 +1,51 @@
+---
+// 01 · Abertura: o void (shader em src/scripts/void.ts), tipografia grande e o convite para descer.
+import { site, linkWhatsApp } from '../../config';
+
+const linkAcao = linkWhatsApp('Oi, Carlos! Quero agendar uma conversa sobre o meu projeto.');
+---
+
+<section class="cap cap-abertura" id="abertura" data-capitulo data-atmosfera="0" data-abertura aria-labelledby="abertura-h">
+  <canvas class="void__tela" aria-hidden="true"></canvas>
+  <div class="void__veu" aria-hidden="true"></div>
+
+  <div class="wrap abertura">
+    <p class="abertura__marca t-mono">
+      <span>Agiliza Labs</span><span aria-hidden="true">/</span><span>Estúdio de tecnologia em {site.cidade}, {site.uf}</span>
+    </p>
+
+    <h1 id="abertura-h" class="abertura__titulo">
+      <span class="ent" style="--d:1">Sites, sistemas e IA</span>
+      <span class="ent" style="--d:2">construídos <em>peça por peça.</em></span>
+    </h1>
+
+    <div class="abertura__pe">
+      <p class="abertura__lead ent" style="--d:3">
+        Um estúdio pequeno que desenha, programa e coloca no ar o que a sua empresa precisa. Quem conversa com você é quem constrói.
+      </p>
+      <div class="abertura__acoes ent" style="--d:4">
+        <div class="btn-row">
+          <a class="btn btn--primary" data-abrir-agenda data-plano="Conversa pelo site" href={linkAcao}>Agendar conversa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+          <a class="btn btn--secondary" href="#projetos" data-cursor="Explorar">Ver projetos</a>
+        </div>
+        <p class="vagas t-mono"><span class="vagas__ponto" aria-hidden="true"></span>Agenda aberta · resposta no WhatsApp em até 4h úteis</p>
+      </div>
+    </div>
+
+    <div class="abertura__rodape t-mono" aria-hidden="true">
+      <span>S 26°15′ · O 49°22′</span>
+      <span class="abertura__descer"><i></i>Role para explorar</span>
+      <span class="so-mouse">Mova o cursor</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarVoid } from '../../scripts/void';
+  const tela = document.querySelector<HTMLCanvasElement>('.void__tela');
+  // O fundo entra depois que a página carregou: até lá fica o gradiente em CSS do .void (o texto é o que pinta primeiro).
+  const iniciar = () => tela && iniciarVoid(tela);
+  const quandoOcioso = () => ('requestIdleCallback' in window ? requestIdleCallback(iniciar, { timeout: 1500 }) : setTimeout(iniciar, 300));
+  if (document.readyState === 'complete') quandoOcioso();
+  else addEventListener('load', quandoOcioso, { once: true });
+</script>

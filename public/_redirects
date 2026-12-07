@@ -1,0 +1,4 @@
+# Atalhos curtos da página de links: o Instagram mostra o endereço inteiro na bio, então o curto fica mais limpo.
+/ig /links?o=ig 302
+/fb /links?o=fb 302
+/wa /links?o=wa 302

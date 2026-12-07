@@ -1,0 +1,20 @@
+---
+// Conversa desenhada no WhatsApp: o atendente com IA marcando um horário fora do expediente.
+interface Props {
+  grande?: boolean;
+}
+const { grande = false } = Astro.props;
+const mensagens = [
+  { cliente: true, texto: 'Oi! Tem horário amanhã à tarde?', hora: '22:47' },
+  { cliente: false, texto: 'Oi, Marina! Tenho às 14h ou às 15h30. Qual fica melhor?', hora: '22:47' },
+  { cliente: true, texto: '15h30', hora: '22:48' },
+  { cliente: false, texto: 'Pronto, marcado para quinta às 15h30. Te lembro 2 horas antes.', hora: '22:48' },
+];
+---
+
+<div class:list={['zap', grande && 'zap--grande']} role="img" aria-label="Conversa no WhatsApp em que o atendente com IA marca um horário às 22h47">
+  <div class="zap__topo"><span class="zap__avatar">SN</span><span><b>Seu negócio</b><small>online</small></span></div>
+  <ol class="zap__msgs">
+    {mensagens.map((m) => <li class:list={[m.cliente && 'cliente']}>{m.texto}<time>{m.hora}</time></li>)}
+  </ol>
+</div>

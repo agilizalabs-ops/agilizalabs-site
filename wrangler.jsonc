@@ -7,7 +7,9 @@
 	"main": "./src/worker.ts",
 	"assets": {
 		"directory": "./dist",
-		"binding": "ASSETS"
+		"binding": "ASSETS",
+		// /sites serve sites/index.html sem barra no fim, igual ao canonical e aos links; /sites/ redireciona para /sites.
+		"html_handling": "drop-trailing-slash"
 	},
 	"workers_dev": true,
 	"routes": [
