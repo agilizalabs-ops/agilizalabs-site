@@ -2,6 +2,10 @@
 // Layout do site novo (dez/2026), montado com o kit da taste-skill copiado em public/assets.
 // O kit entra numa camada CSS própria ("kit"), entre a base e os utilitários do Tailwind:
 // assim ele manda nos elementos da página e os componentes antigos em Tailwind (agenda, chat) continuam iguais.
+// kit.css tem que ser o primeiro: declara a ordem das camadas. O motion.css vem logo depois, fora de camada,
+// antes do CSS do site (era um <link> no início do <head>, e a cascata continua a mesma).
+import '../styles/kit.css';
+import '../../public/assets/motion/motion.css';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/space-mono/400.css';
 import '../styles/global.css';
@@ -82,21 +86,7 @@ const dados = [empresa, ...dadosExtras];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- A ordem das camadas vem antes de qualquer CSS: o kit fica acima da base do Tailwind e abaixo dos utilitários. -->
-    <!-- O kit chega por @import (precisa da camada); o preload baixa os quatro em paralelo, sem esperar a cadeia. -->
-    <link rel="preload" href="/assets/system.css" as="style" />
-    <link rel="preload" href="/assets/ui/cards.css" as="style" />
-    <link rel="preload" href="/assets/layout/layout.css" as="style" />
-    <link rel="preload" href="/assets/icons/icon.css" as="style" />
-    <style is:inline>
-      @layer theme, base, kit, components, utilities;
-      @import url('/assets/system.css') layer(kit);
-      @import url('/assets/ui/cards.css') layer(kit);
-      @import url('/assets/layout/layout.css') layer(kit);
-      @import url('/assets/icons/icon.css') layer(kit);
-    </style>
-    <!-- O motion.css fica fora da camada: só mexe em hover e press de .btn, .link e cartões, e o verificador da skill procura o link. -->
-    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <!-- O kit (system, cards, layout, icon e motion) entra pelo bundle do Astro: ver src/styles/kit.css. -->
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -278,6 +268,8 @@ const dados = [empresa, ...dadosExtras];
       import { iniciarLetreiro } from '../scripts/letreiro';
       import { iniciarPoeira } from '../scripts/poeira';
       import { iniciarAurora } from '../scripts/aurora';
+      import { pausarForaDaTela } from '../scripts/pausar-fora';
+      pausarForaDaTela();
       iniciarCursor();
       iniciarLetreiro();
       iniciarPoeira();
