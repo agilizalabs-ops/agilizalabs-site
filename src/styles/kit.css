@@ -1,0 +1,8 @@
+/* Kit do taste-skill dentro do bundle do Astro: minificado e num arquivo só, em vez de cinco CSS que
+   bloqueavam a renderização. A ordem das camadas vem antes de qualquer CSS: o kit fica acima da base do
+   Tailwind e abaixo dos utilitários. Este arquivo precisa ser o primeiro CSS importado no LayoutLab. */
+@layer theme, base, kit, components, utilities;
+@import '../../public/assets/system.css' layer(kit);
+@import '../../public/assets/ui/cards.css' layer(kit);
+@import '../../public/assets/layout/layout.css' layer(kit);
+@import '../../public/assets/icons/icon.css' layer(kit);

@@ -44,8 +44,26 @@ const linkAcao = linkWhatsApp('Oi, Carlos! Quero agendar uma conversa sobre o me
   import { iniciarVoid } from '../../scripts/void';
   const tela = document.querySelector<HTMLCanvasElement>('.void__tela');
   // O fundo entra depois que a página carregou: até lá fica o gradiente em CSS do .void (o texto é o que pinta primeiro).
-  const iniciar = () => tela && iniciarVoid(tela);
+  // No celular (sem mouse), só depois do primeiro toque na tela: criar o WebGL e compilar o shader é uma
+  // tarefa de mais de 1 s em aparelho fraco e no teste do PageSpeed, e quem sai sem tocar nunca paga por ela.
+  let iniciado = false;
+  const iniciar = () => {
+    if (iniciado || !tela) return;
+    iniciado = true;
+    iniciarVoid(tela);
+  };
   const quandoOcioso = () => ('requestIdleCallback' in window ? requestIdleCallback(iniciar, { timeout: 1500 }) : setTimeout(iniciar, 300));
-  if (document.readyState === 'complete') quandoOcioso();
-  else addEventListener('load', quandoOcioso, { once: true });
+  const depoisDoToque = () => {
+    // Só toque: o navegador dispara scroll sozinho na carga (restauração de rolagem), e quem rola no
+    // celular já começa com touchstart.
+    const eventos = ['pointerdown', 'touchstart'] as const;
+    const primeiro = () => {
+      eventos.forEach((e) => removeEventListener(e, primeiro));
+      quandoOcioso();
+    };
+    eventos.forEach((e) => addEventListener(e, primeiro, { once: true, passive: true }));
+  };
+  const agendar = matchMedia('(pointer: fine)').matches ? quandoOcioso : depoisDoToque;
+  if (document.readyState === 'complete') agendar();
+  else addEventListener('load', agendar, { once: true });
 </script>

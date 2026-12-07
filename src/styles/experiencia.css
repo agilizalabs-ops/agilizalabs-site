@@ -169,17 +169,23 @@ main > section.cap-abertura {
 .abertura__lead { grid-column: 1 / span 5; margin: 0; font-size: var(--t-lead); line-height: 1.55; color: rgb(246 246 241 / .76); }
 .abertura__acoes { grid-column: 8 / -1; display: grid; justify-items: end; gap: var(--s-4); }
 .vagas { display: flex; align-items: center; gap: 10px; margin: 0; color: rgb(246 246 241 / .7); }
-.vagas__ponto { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--lima); animation: pulso 2.4s ease-out infinite; }
+/* O pulso é um anel em ::after com transform e opacity (vai para o compositor); box-shadow repintava a cada quadro. */
+.vagas__ponto { position: relative; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--lima); }
+.vagas__ponto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--lima); opacity: 0; animation: pulso 2.4s ease-out infinite; }
 .abertura__rodape { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid rgb(246 246 241 / .1); font-size: 11px; color: rgb(246 246 241 / .45); }
 .abertura__descer { display: inline-flex; align-items: center; gap: 10px; }
 .abertura__descer i { position: relative; width: 1px; height: 22px; overflow: hidden; background: rgb(246 246 241 / .18); }
 .abertura__descer i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--lima); animation: descer 2.2s var(--saida-suave) infinite; }
+/* Fora da tela os loops param (src/scripts/pausar-fora.ts). */
+.pausado, .pausado *, .pausado *::after { animation-play-state: paused !important; }
 @media (pointer: coarse) { .so-mouse { display: none; } }
 .ent { animation: subir 1.15s var(--saida-suave) both; animation-delay: calc(var(--d, 0) * 130ms + 150ms); }
 
 @keyframes subir { from { opacity: 0; transform: translateY(32px); } }
-@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgb(198 241 53 / .55); } 70%, 100% { box-shadow: 0 0 0 9px rgb(198 241 53 / 0); } }
-@keyframes descer { to { top: 100%; } }
+/* 7px de ponto + 9px de anel de cada lado = 25px: escala 25/7. */
+@keyframes pulso { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3.571); opacity: 0; } }
+/* De top -40% até top 100% do trilho: 140% do trilho = 350% da própria altura (40%). */
+@keyframes descer { to { transform: translateY(350%); } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 
 /* ------------------------------------------------------------ 02 quem constrói */
@@ -529,7 +535,7 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 /* ------------------------------------------------------------ reduzir movimento */
 @media (prefers-reduced-motion: reduce) {
-  .ent, .vagas__ponto, .abertura__descer i::after, .possib__painel:not([hidden]) .possib__visual > * { animation: none; }
+  .ent, .vagas__ponto::after, .abertura__descer i::after, .possib__painel:not([hidden]) .possib__visual > * { animation: none; }
   .abertura { transform: none; opacity: 1; }
   .placa, .possib__titulo { transition: none; }
 }
