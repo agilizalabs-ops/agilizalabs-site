@@ -1,14 +1,16 @@
 // Dados do negócio usados no site inteiro. Preencha antes de publicar.
 export const site = {
   nome: 'Agiliza Labs',
-  slogan: 'Agilize o que trava.',
+  slogan: 'Agilize o que te trava.',
   url: 'https://agilizalabs.com.br',
   // DDI + DDD + número, só dígitos. Ex.: 5511912345678
   whatsapp: '5547984182023',
   cidade: 'São Bento do Sul',
   uf: 'SC',
-  regiao: 'São Bento do Sul, Rio Negrinho, Campo Alegre e região',
+  regiao: 'São Bento do Sul, Rio Negrinho, Campo Alegre, Mafra e Joinville',
   instagram: 'agilizalabs',
+  facebook: 'https://www.facebook.com/agilizalabs',
+  googlePerfil: 'https://maps.google.com/?cid=12418408936982021831',
   // Com o e-mail vazio, os links de e-mail somem do site.
   email: 'contato@agilizalabs.com.br',
   cnpj: '59.816.068/0001-96',
@@ -60,9 +62,8 @@ export const projetos: {
   },
   {
     nome: 'ASP São Bento do Sul',
-    tipo: 'Site',
-    resumo: 'Site da Associação dos Servidores Públicos Municipais, com notícias, convênios, eventos e área para se associar.',
+    tipo: 'Portal institucional',
+    resumo: 'Portal da Associação dos Servidores Públicos Municipais de São Bento do Sul, com busca de 107 estabelecimentos conveniados por categoria e bairro, favoritos, eventos, notícias, simulador de mensalidade e pré-cadastro on-line.',
     link: 'https://aspsbs.com.br',
-    status: 'em desenvolvimento',
   },
 ];

@@ -1,0 +1,55 @@
+---
+// Frente: sites sob medida. Hero com o portal da Nova FM; o que entra ao lado de como o site aparece no Google;
+// vitrine de projetos no ar em São Bento do Sul (ASP São Bento do Sul e Nova FM 87,5).
+import { Image } from 'astro:assets';
+import PaginaFrente from '../components/PaginaFrente.astro';
+import Vitrine from '../components/visuais/Vitrine.astro';
+import ResultadoBusca from '../components/visuais/ResultadoBusca.astro';
+import { frentePorId } from '../data/frentes';
+import { casos } from '../data/casos';
+import portalSite from '../assets/projetos/portal-site.jpg';
+import appNoticias from '../assets/projetos/noticias.png';
+
+const casosNoAr = casos.filter((c) => c.status === 'no ar');
+---
+
+<PaginaFrente frente={frentePorId('sites')} classeHero="vitrine">
+  <Vitrine slot="hero" tela={portalSite} endereco="portalnovafmsbs.com.br" celular={appNoticias} descricao="Portal de notícias da Nova FM aberto no navegador, com o app da rádio no celular" prioridade />
+  <div slot="hero-legenda" class="frente-hero__rodape">
+    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">No ar</span><span>Portal de notícias</span></span>
+    <span class="frente-hero__rodape-titulo">Portal da Nova FM, São Bento do Sul</span>
+  </div>
+  <div slot="entrega" class="span-6 start-7 palco palco--alto visual-claro" role="img" aria-label="Resultado da Agiliza Labs na busca do Google, com as perguntas frequentes abaixo"><ResultadoBusca /></div>
+
+  <section slot="cases" class="frente-sec frente-cases" aria-labelledby="cases-sites-h">
+    <div class="wrap">
+      <div class="cap__cabeca">
+        <p class="cap__n t-mono">No ar em São Bento do Sul</p>
+        <h2 id="cases-sites-h">Sites entregues e funcionando hoje</h2>
+      </div>
+      <div class="frente-cases__grid">
+        {casosNoAr.map((c) => (
+          <article class="case-card">
+            <a class="case-card__tela" href={c.link} target="_blank" rel="noopener" data-cursor="Entrar" aria-label={`Abrir o site de ${c.nome}`}>
+              <Image src={c.tela} alt={`Tela inicial do site ${c.nome}`} widths={[480, 760]} sizes="(min-width: 900px) 46vw, 94vw" loading="lazy" />
+            </a>
+            <div class="case-card__corpo">
+              <p class="case-card__meta t-mono">
+                <span class="estado estado--ar">No ar</span>
+                <span>{c.tipo}</span>
+              </p>
+              <h3>{c.nome}</h3>
+              <p class="case-card__solucao">{c.solucao}</p>
+              <ul class="case-card__tags" aria-label={`Recursos de ${c.nome}`}>
+                {c.funcoes.slice(0, 4).map((f) => <li class="t-mono">{f}</li>)}
+              </ul>
+              <a class="link" href={c.link} target="_blank" rel="noopener" data-cursor="Entrar">
+                Visitar {c.endereco}<span class="sr-only"> (abre em nova aba)</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</PaginaFrente>

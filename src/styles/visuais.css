@@ -1,0 +1,100 @@
+/* Visuais desenhados do site novo (src/components/visuais). O kit da taste-skill cuida de seções, grade e tipografia;
+   aqui fica só o que vai dentro das imagens. Fora de camada, como os estilos de página. */
+
+/* Vitrine: janela do navegador com um site e, à frente, o celular com o app */
+.vitrine { background: var(--p-surface); }
+.janela { position: absolute; inset: 32px; display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; border: 1px solid rgb(14 17 22 / 0.12); }
+.janela__barra { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--p-surface); flex: none; }
+.janela__barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--p-surface); }
+.janela__barra b { margin-left: 10px; font-size: 13px; font-weight: 500; color: var(--p-muted); }
+.janela__tela { position: static; width: 100%; height: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: 50% 0; transition: object-position 6s cubic-bezier(.3, 0, .2, 1); }
+.vitrine:hover .janela__tela { object-position: 50% 55%; }
+.celular { position: absolute; right: 56px; bottom: 56px; height: min(380px, calc(100% - 112px)); aspect-ratio: 1080 / 2400; overflow: hidden; border: 6px solid var(--p-ink); border-radius: 26px; background: var(--p-ink); }
+.celular img { position: static; width: 100%; height: 100%; object-fit: cover; }
+.vitrine .ly-float { bottom: 56px; left: 56px; }
+
+/* Palco: um visual desenhado no centro do chão claro (hero e seções) */
+.palco { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(16px, 4vw, 48px); border-radius: var(--r-lg); background: var(--p-surface); }
+.palco--alto { height: 560px; }
+/* O atendente de verdade num palco: em chão claro ele ganha a moldura dos outros visuais */
+.palco--chat { height: min(680px, calc(100svh - 160px)); }
+.palco--chat > .chat-moldura { width: 100%; height: 100%; margin: 0; box-shadow: 0 1px 0 rgb(14 17 22 / 0.06), 0 12px 32px -16px rgb(14 17 22 / 0.25); }
+
+/* Conversa no WhatsApp */
+.zap { width: min(100%, 360px); border-radius: 22px; overflow: hidden; background: #e4e6dd; border: 1px solid rgb(14 17 22 / 0.1); font-size: 14px; line-height: 1.4; }
+.zap--grande { width: min(100%, 400px); }
+@media (min-width: 1024px) { .zap--grande, .palco .busca, .palco .painel { zoom: 1.2; } }
+.zap__topo { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--p-ink); color: var(--p-bg); }
+.zap__topo b { display: block; font-weight: 500; }
+.zap__topo small { display: block; font-size: 13px; color: #a3a9b6; }
+.zap__avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--p-accent); color: var(--p-ink); font-weight: 700; font-size: 13px; }
+.zap__msgs { display: grid; gap: 8px; padding: 14px 12px 18px; margin: 0; list-style: none; }
+.zap__msgs li { max-width: 84%; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: #fff; color: var(--p-ink); }
+.zap__msgs li.cliente { justify-self: end; border-radius: 16px 16px 4px 16px; background: var(--p-accent); }
+.zap__msgs time { margin-left: 8px; font-size: 13px; color: var(--p-muted); }
+
+/* Painel: lista com estado (robô de notícias, origem das conversas) */
+.painel { width: min(100%, 460px); border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid rgb(14 17 22 / 0.1); font-size: 14px; }
+.painel__topo { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--p-surface); }
+.painel__topo b { font-weight: 500; }
+.painel__topo span { color: var(--p-muted); }
+.painel ul { margin: 0; padding: 0; list-style: none; }
+.painel li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--p-surface); }
+.painel li:last-child { border-bottom: 0; }
+.painel li small { display: block; font-size: 13px; color: var(--p-muted); }
+.painel em { flex: none; font-style: normal; font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--p-surface); }
+.painel em.ok { background: var(--p-accent); }
+
+/* Resultado de busca: como o site aparece no Google, com as perguntas abaixo */
+.busca { width: min(100%, 520px); padding: 20px 22px; border-radius: 16px; background: #fff; border: 1px solid rgb(14 17 22 / 0.1); font-family: Arial, system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: #202124; }
+.busca__fonte { display: flex; align-items: center; gap: 10px; }
+.busca__fonte img { width: 28px; height: 28px; border-radius: 50%; background: var(--p-surface); padding: 4px; }
+.busca__fonte b { display: block; font-weight: 400; }
+.busca__fonte small { display: block; font-size: 12px; color: #4d5156; }
+.busca__titulo { margin: 8px 0 4px; font-size: 20px; line-height: 1.3; color: #1a0dab; }
+.busca__texto { margin: 0; color: #4d5156; }
+.busca__perguntas { margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid #dadce0; }
+.busca__perguntas li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #dadce0; }
+.busca__perguntas li::after { content: ""; flex: none; width: 7px; height: 7px; margin: 4px 4px 0 0; border: solid #4d5156; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+/* Telas do app lado a lado, no chão da página */
+.telas { display: flex; justify-content: center; align-items: center; gap: 24px; height: 560px; border-radius: var(--r-lg); background: var(--p-surface); }
+.celular--grande { position: relative; right: auto; bottom: auto; height: 84%; max-height: none; }
+
+/* Assistente embutido numa seção: sugestões longas quebram a linha em vez de sair da moldura */
+.chat-moldura { height: min(600px, calc(100svh - 240px)); border-radius: var(--r-lg); overflow: hidden; }
+.chat-moldura .btn { white-space: normal; text-align: left; }
+
+/* Foto que revela ao entrar na tela (momento picture-develops) */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit, 600px)); }
+.develop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.texto p { font-size: var(--t-lead); line-height: 1.55; }
+
+@media (max-width: 1023px) {
+  .janela { inset: 16px; }
+  .celular { right: 32px; bottom: 32px; }
+  .vitrine .ly-float { left: 32px; bottom: 32px; }
+  .telas, .palco--alto { height: 440px; margin-top: var(--s-7); }
+  .chat-moldura { height: 560px; margin-top: var(--s-7); }
+  .palco--chat { height: 640px; margin-top: var(--s-7); }
+  .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
+}
+@media (max-width: 639px) {
+  .janela { inset: 12px; }
+  .celular { right: 24px; bottom: 24px; height: 62%; border-width: 4px; border-radius: 18px; }
+  .hero__media .ly-float { display: none; }
+  .telas { height: 360px; }
+  .palco--alto { height: auto; min-height: 360px; }
+  .chat-moldura { height: 640px; }
+  .palco--chat { height: 720px; padding: 12px; }
+  /* Dúvidas longas (seis respostas): duas telas no celular, respostas distribuídas por igual, sem sobra antes do rodapé */
+  .faq-longa { --hm: 2; }
+  .faq-longa > .wrap { display: flex; flex-direction: column; }
+  .faq-longa .grid { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; }
+  .faq-longa .faq { display: contents; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .janela__tela { transition: none; }
+}

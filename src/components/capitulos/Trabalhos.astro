@@ -1,0 +1,69 @@
+---
+// 04 · Trabalhos selecionados: um hall de galeria em 3D (só CSS, sem WebGL) com os projetos emoldurados como
+// obras nas paredes. No desktop a rolagem caminha pelo corredor (src/scripts/experiencia.ts, galeriaNaRolagem):
+// a obra da vez gira para o visitante e a legenda dela aparece no centro, no fundo escuro do corredor.
+// No celular e com "reduzir movimento", as obras ficam em pé, uma embaixo da outra, cada uma com a sua legenda.
+import { Image } from 'astro:assets';
+import Revelar from './Revelar.astro';
+import { obras, outrosCasos, rotuloStatus, type StatusCaso } from '../../data/casos';
+
+const classeEstado = (s: StatusCaso) => (s === 'no ar' ? 'ar' : s === 'prévia' ? 'previa' : 'producao');
+---
+
+<section class="cap cap-trabalhos" id="projetos" data-capitulo data-atmosfera="0" aria-labelledby="projetos-h">
+  <div class="hall__trilho" data-galeria style={`--obras:${obras.length}`}>
+    <div class="hall__fixo">
+      <header class="wrap hall__cabeca">
+        <p class="cap__n t-mono">04 · Trabalhos selecionados</p>
+        <Revelar id="projetos-h" texto="Projetos no ar, em produção e em prévia." />
+        <p class="hall__dica t-mono" aria-hidden="true">Role para caminhar pelo hall</p>
+      </header>
+
+      <div class="hall">
+        <span class="hall__parede hall__parede--e" aria-hidden="true"></span>
+        <span class="hall__parede hall__parede--d" aria-hidden="true"></span>
+        <span class="hall__chao" aria-hidden="true"></span>
+        <span class="hall__teto" aria-hidden="true"></span>
+
+        {obras.map((o, i) => (
+          <article class="obra" data-obra={i} style={`--i:${i};--lado:${i % 2 === 0 ? -1 : 1}`} aria-labelledby={`obra-${o.id}`}>
+            <a class="obra__quadro" href={o.link} target="_blank" rel="noopener" data-moldura data-cursor="Entrar" tabindex="-1" aria-hidden="true">
+              <span class="obra__luz"></span>
+              <span class="obra__placa">{o.nome}</span>
+              <span class="obra__tela">
+                <Image src={o.tela} alt="" widths={[480, 760]} sizes="(min-width: 1024px) 560px, 92vw" loading="lazy" />
+              </span>
+            </a>
+            <div class="obra__legenda">
+              <p class="obra__meta t-mono">
+                <span>{String(i + 1).padStart(2, '0')} / {String(obras.length).padStart(2, '0')}</span>
+                <span class:list={['estado', `estado--${classeEstado(o.status)}`]}>{rotuloStatus[o.status]}</span>
+                <span>{o.tipo}</span>
+              </p>
+              <h3 id={`obra-${o.id}`} class="obra__nome">{o.nome}</h3>
+              <p class="obra__texto">{o.texto}</p>
+              <a class="link obra__link" href={o.link} target="_blank" rel="noopener" data-cursor="Entrar">Entrar {o.status === 'prévia' ? 'na prévia' : 'no site'}<span class="sr-only"> de {o.nome} (abre em nova aba)</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap outros">
+    <h3 class="outros__titulo t-mono">Também no estúdio</h3>
+    <p class="cap__sub outros__nota">As prévias são projetos demonstrativos, feitos para mostrar o que dá para construir.</p>
+    <ul class="outros__lista">
+      {outrosCasos.map((c, i) => (
+        <li class="outro" data-surgir style={`--i:${i}`}>
+          <span class="outro__nome">
+            {c.link ? <a href={c.link} target="_blank" rel="noopener" data-cursor="Abrir">{c.nome}<span class="sr-only"> (abre em nova aba)</span></a> : c.nome}
+          </span>
+          <span class="outro__resumo">{c.resumo}</span>
+          <span class="outro__tipo t-mono">{c.tipo}</span>
+          <span class:list={['estado t-mono', `estado--${classeEstado(c.status)}`]}>{rotuloStatus[c.status]}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

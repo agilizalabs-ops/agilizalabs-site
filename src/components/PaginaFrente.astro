@@ -1,0 +1,139 @@
+---
+// Página de uma frente (sites, sistemas, WhatsApp, Google e Meta) no mesmo tema void da home:
+// 01 hero no fundo petróleo/preto com trabalho real · 02 o que entra (lista numerada + palco petróleo)
+// · 03 processo em faixa editorial de papel (ground-inverse) · 04 dúvidas no escuro + navegação para outras frentes
+// · 05 próximo passo (rodapé com céu noturno e aurora do LayoutLab).
+import { Image } from 'astro:assets';
+import LayoutLab from '../layouts/LayoutLab.astro';
+import { linkWhatsApp } from '../config';
+import { frentes, type Frente } from '../data/frentes';
+import { paginas, passosProjeto } from '../data/paginas';
+import { perguntasFrequentes, servico, trilha } from '../lib/dados-estruturados';
+import fotoCarlos from '../assets/carlos.jpg';
+
+interface Props {
+  frente: Frente;
+  /** Classe do quadro do hero: "vitrine" para a janela com celular, "palco" para um visual desenhado, "foto" para foto real. */
+  classeHero?: string;
+  /** Com um visual desenhado no palco, o quadro todo vira uma imagem com esta descrição. */
+  descricaoHero?: string;
+  creditos?: { href: string; texto: string };
+}
+const { frente, classeHero = 'palco', descricaoHero, creditos } = Astro.props;
+const p = paginas[frente.id];
+const idEntrega = p.entrega.id ?? 'entrega';
+const linkAcao = linkWhatsApp(`Oi, Carlos! Quero conversar sobre ${frente.nome.toLowerCase()} para a minha empresa.`);
+const outrasFrentes = frentes.filter((f) => f.id !== frente.id);
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<LayoutLab
+  title={p.titulo}
+  description={p.descricao}
+  dadosExtras={[servico(frente), trilha(frente), perguntasFrequentes(p.duvidas)]}
+  momentos={['picture-develops']}
+  tema="void"
+  rotuloRodape="05 · Próximo passo"
+>
+  <section class="frente-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <a class="frente-trilha t-mono" href="/#possibilidades">← Todas as soluções</a>
+      <div class="grid frente-hero__grid">
+        <div class="span-5">
+          <p class="cap__n t-mono">01 · {p.kicker}</p>
+          <h1 id="hero-h">{p.h1}</h1>
+          <p class="frente-hero__lead">{p.lead}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" data-abrir-agenda data-plano={frente.nome} href={linkAcao}>Agendar conversa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+            <a class="btn btn--secondary" href={`#${idEntrega}`}>Ver o que entra</a>
+          </div>
+        </div>
+        <div class:list={['frente-hero__media span-6 start-7 visual-claro', classeHero]}>
+          <div class="frente-hero__palco" role={descricaoHero ? 'img' : undefined} aria-label={descricaoHero}>
+            <slot name="hero" />
+          </div>
+          <slot name="hero-legenda" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="frente-sec" id={idEntrega} aria-labelledby="entrega-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <p class="cap__n t-mono">02 · O que entra</p>
+        <h2 id="entrega-h">{p.entrega.h2}</h2>
+        <p class="frente-sec__intro">{p.entrega.intro}</p>
+        <ol class="frente-lista">
+          {p.entrega.itens.map((i, idx) => (
+            <li>
+              <span class="frente-lista__n t-mono">{num(idx)}</span>
+              <span>
+                <span class="frente-lista__nome">{i.nome}</span>
+                <span class="frente-lista__texto">{i.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <slot name="entrega" />
+    </div>
+  </section>
+
+  <section class="frente-sec ground-inverse" id="como" aria-labelledby="como-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <p class="cap__n t-mono">03 · Processo</p>
+        <h2 id="como-h">Do primeiro contato ao projeto no ar, em 4 passos</h2>
+        <ol class="frente-lista">
+          {passosProjeto.map((i, idx) => (
+            <li>
+              <span class="frente-lista__n t-mono">{num(idx)}</span>
+              <span>
+                <span class="frente-lista__nome">{i.nome}</span>
+                <span class="frente-lista__texto">{i.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <figure class="develop span-6 start-7" data-moment="picture-develops">
+        <Image src={fotoCarlos} alt="Carlos Miguel Lisboa, idealizador da Agiliza Labs, que conduz cada projeto" width={900} loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <slot name="cases" />
+
+  <section class="frente-sec" id="duvidas" aria-labelledby="duvidas-h">
+    <div class="wrap">
+      <div class="cap__cabeca">
+        <p class="cap__n t-mono">04 · Dúvidas frequentes</p>
+        <h2 id="duvidas-h">Dúvidas sobre {frente.nomeCurto}</h2>
+      </div>
+      <div class="duvidas">
+        {p.duvidas.map((d) => (
+          <div class="duvida">
+            <h3>{d.p}</h3>
+            <p>{d.r}</p>
+          </div>
+        ))}
+      </div>
+
+      <nav class="outras-frentes" aria-label="Outras soluções da Agiliza Labs">
+        <p class="cap__n t-mono">Outras frentes da Agiliza Labs</p>
+        <div class="outras-frentes__grid">
+          {outrasFrentes.map((o, idx) => (
+            <a class="outra-card" href={o.href} data-cursor="Abrir">
+              <span class="outra-card__topo t-mono"><span>{num(idx)}</span><span aria-hidden="true">→</span></span>
+              <span class="outra-card__nome">{o.nome}</span>
+              <span class="outra-card__linha">{o.linhaMenu}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  {creditos && <a slot="creditos" class="credits" href={creditos.href}>{creditos.texto}</a>}
+</LayoutLab>

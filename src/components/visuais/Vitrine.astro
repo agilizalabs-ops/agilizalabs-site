@@ -1,0 +1,23 @@
+---
+// Janela do navegador com um site de verdade e o celular com o app à frente. Vai dentro de um .hero__media.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  tela: ImageMetadata;
+  endereco: string;
+  celular: ImageMetadata;
+  descricao: string;
+  /** Imagens do primeiro quadro: carregam na hora. */
+  prioridade?: boolean;
+}
+const { tela, endereco, celular, descricao, prioridade = false } = Astro.props;
+const carga = prioridade ? 'eager' : 'lazy';
+---
+
+<div class="janela" role="img" aria-label={descricao}>
+  <span class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><b>{endereco}</b></span>
+  <Image src={tela} alt="" width={1100} class="janela__tela" loading={carga} fetchpriority={prioridade ? 'high' : undefined} />
+</div>
+<div class="celular" aria-hidden="true"><Image src={celular} alt="" width={360} loading={carga} /></div>
+<slot />

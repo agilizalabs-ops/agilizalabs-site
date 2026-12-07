@@ -1,34 +1,55 @@
 ---
-// Assistente da Agiliza: chat com IA no canto da página.
+// Assistente da Agiliza: chat com IA no canto da página ou, com `embutido`, aberto dentro de uma seção.
 // Fala com /api/chat, /api/contato e /api/avaliacao. Voz pelo reconhecimento do próprio navegador.
-import { site } from '../config';
+import { site, linkWhatsApp } from '../config';
 import { textoAceite } from '../data/conteudo';
 
-const sugestoes = ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'Como funciona o pagamento?'];
+interface Props {
+  /** Painel sempre aberto no fluxo da página, sem o botão flutuante e sem o botão de fechar. */
+  embutido?: boolean;
+  /** Caixa de pergunta central (capítulo 06 da home): sem cabeçalho e sem sugestões; a conversa abre acima da caixa. */
+  prompt?: boolean;
+}
+const { prompt = false } = Astro.props;
+const embutido = prompt || Astro.props.embutido === true;
+
+const sugestoes = prompt
+  ? []
+  : embutido
+    ? ['Quanto custa um site?', 'Vocês fazem atendimento no WhatsApp?', 'Como funciona o pagamento?']
+    : ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'Como funciona o pagamento?'];
+// Embutido, os botões seguem o par de botões da página (kit da taste-skill); flutuante, o estilo próprio do chat.
+const classeSugestao = embutido ? 'btn btn--secondary btn--sm' : 'sugestao';
+const classeAtalho = embutido ? 'btn btn--secondary btn--sm' : 'atalho';
+const classePainel = prompt
+  ? 'prompt'
+  : embutido
+  ? 'relative flex h-full w-full flex-col overflow-hidden rounded-[20px] bg-papel text-tinta'
+  : 'fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-tinta/15 bg-papel text-tinta shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:max-h-[85dvh] sm:w-[400px] sm:rounded-3xl';
 ---
 
-<chat-agiliza data-whatsapp={site.whatsapp}>
-  <button type="button" data-abrir class="fixed bottom-4 right-4 z-50 flex h-14 items-center gap-2 rounded-full bg-lima px-5 font-medium text-tinta shadow-lg shadow-tinta/25 sm:bottom-6 sm:right-6" aria-expanded="false" aria-controls="chat-painel">
+<chat-agiliza data-whatsapp={site.whatsapp} data-embutido={embutido ? '' : undefined} data-prompt={prompt ? '' : undefined} class={embutido && !prompt ? 'block h-full' : undefined}>
+  <button type="button" data-abrir hidden={embutido} class="fixed bottom-4 right-4 z-50 flex h-14 items-center gap-2 rounded-full bg-lima px-5 font-medium text-tinta shadow-lg shadow-tinta/25 sm:bottom-6 sm:right-6" aria-expanded="false" aria-controls="chat-painel">
     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z" /></svg>
     <span class="hidden sm:inline">Tire sua dúvida</span>
     <span class="sr-only sm:hidden">Abrir o assistente</span>
   </button>
 
-  <section id="chat-painel" data-painel hidden role="dialog" aria-label="Assistente da Agiliza" class="fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-tinta/15 bg-papel text-tinta shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[640px] sm:max-h-[85dvh] sm:w-[400px] sm:rounded-3xl">
-    <header class="escuro flex items-start justify-between gap-3 bg-tinta px-5 py-4 text-papel">
+  <section id="chat-painel" data-painel hidden={!embutido} role={embutido ? 'region' : 'dialog'} aria-label="Assistente da Agiliza" class={classePainel}>
+    {!prompt && <header class={embutido ? 'flex items-start justify-between gap-3 border-b border-tinta/10 px-5 py-4' : 'escuro flex items-start justify-between gap-3 bg-tinta px-5 py-4 text-papel'}>
       <div>
         <p class="font-semibold">Assistente da Agiliza</p>
-        <p class="text-sm text-nevoa-escura">Uma IA que conhece os tipos de site e os preços. O Carlos responde no WhatsApp.</p>
+        <p class={embutido ? "text-sm text-grafite" : "text-sm text-nevoa-escura"}>Uma IA que conhece os serviços e os prazos. O Carlos responde no WhatsApp.</p>
       </div>
-      <button type="button" data-fechar class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25" aria-label="Fechar o assistente">
+      <button type="button" data-fechar hidden={embutido} class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25" aria-label="Fechar o assistente">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-    </header>
+    </header>}
 
-    <div data-mensagens class="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
-      <p class="bolha ia">Oi! Sou a IA da Agiliza. Posso te ajudar a escolher o tipo de site, ver preços ou entender como funciona. O que você faz?</p>
+    <div data-mensagens class={prompt ? 'prompt__conversa' : 'flex-1 space-y-3 overflow-y-auto px-4 py-4'} data-lenis-prevent aria-live="polite">
+      {!prompt && <p class="bolha ia">Oi! Sou a IA da Agiliza. Posso te ajudar a escolher o tipo de site, ver preços ou entender como funciona. O que você faz?</p>}
       <div data-sugestoes class="flex flex-wrap gap-2">
-        {sugestoes.map((s) => <button type="button" class="sugestao" data-sugestao={s}>{s}</button>)}
+        {sugestoes.map((s) => <button type="button" class={classeSugestao} data-sugestao={s}>{s}</button>)}
       </div>
 
       <form data-contato hidden class="space-y-2 rounded-2xl border border-tinta/15 bg-white p-4" novalidate>
@@ -63,15 +84,37 @@ const sugestoes = ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'C
       </div>
     </div>
 
+    {prompt ? (
+      <form data-enviar class="prompt__caixa">
+        <label class="sr-only" for="chat-texto">Pergunte qualquer coisa ao assistente da Agiliza</label>
+        <textarea id="chat-texto" data-texto rows="2" maxlength="800" placeholder="Pergunte qualquer coisa" class="prompt__campo"></textarea>
+        <div class="prompt__base">
+          <div class="prompt__atalhos">
+            <a data-whatsapp-link href={linkWhatsApp()} target="_blank" rel="noopener" class="prompt__atalho">Falar com o Carlos</a>
+            <button type="button" data-pedir-contato class="prompt__atalho">Quero uma proposta</button>
+          </div>
+          <div class="prompt__botoes">
+            <button type="button" data-microfone hidden class="prompt__mic" aria-label="Perguntar falando" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+            </button>
+            <button type="submit" class="prompt__enviar" aria-label="Enviar pergunta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    ) : (
     <div class="border-t border-tinta/10 px-4 pb-4 pt-3">
       <div class="mb-2 flex flex-wrap gap-2 text-sm">
-        <a data-whatsapp-link href="#" target="_blank" rel="noopener" class="atalho">Falar com o Carlos</a>
-        <button type="button" data-pedir-contato class="atalho">Quero uma proposta</button>
-        <button type="button" data-abrir-agenda data-plano="Conversa iniciada no assistente" class="atalho">Agendar conversa</button>
+        <a data-whatsapp-link href={linkWhatsApp()} target="_blank" rel="noopener" class={classeAtalho}>Falar com o Carlos</a>
+        <button type="button" data-pedir-contato class={classeAtalho}>Quero uma proposta</button>
+        {!embutido && <button type="button" data-abrir-agenda data-plano="Conversa iniciada no assistente" class={classeAtalho}>Agendar conversa</button>}
       </div>
+      {embutido && <label for="chat-texto" class="mb-1 block text-sm text-grafite">Sua pergunta</label>}
       <form data-enviar class="flex items-end gap-2">
-        <label class="sr-only" for="chat-texto">Sua mensagem</label>
-        <textarea id="chat-texto" data-texto rows="1" maxlength="800" placeholder="Escreva ou toque no microfone" class="campo max-h-32 min-h-11 flex-1 resize-none"></textarea>
+        <p data-status-envio role="status" class="sr-only" aria-live="polite"></p>
+        {!embutido && <label class="sr-only" for="chat-texto">Sua mensagem</label>}
+        <textarea id="chat-texto" data-texto rows="1" maxlength="800" placeholder={embutido ? "Ex.: quanto tempo leva um site?" : "Escreva ou toque no microfone"} class="campo max-h-32 min-h-11 flex-1 resize-none"></textarea>
         <button type="button" data-microfone hidden class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-tinta/20" aria-label="Perguntar falando" aria-pressed="false">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
         </button>
@@ -80,6 +123,7 @@ const sugestoes = ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'C
         </button>
       </form>
     </div>
+    )}
   </section>
 </chat-agiliza>
 
@@ -134,8 +178,10 @@ const sugestoes = ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'C
       this.atualizarWhatsapp();
 
       this.abrir.addEventListener('click', () => this.alternar(true));
-      this.$('[data-fechar]').addEventListener('click', () => this.alternar(false));
-      this.painel.addEventListener('keydown', (e) => e.key === 'Escape' && this.alternar(false));
+      this.querySelector('[data-fechar]')?.addEventListener('click', () => this.alternar(false));
+      if (!this.hasAttribute('data-embutido')) {
+        this.painel.addEventListener('keydown', (e) => e.key === 'Escape' && this.alternar(false));
+      }
       this.$('[data-enviar]').addEventListener('submit', (e) => {
         e.preventDefault();
         this.enviar(this.texto.value);

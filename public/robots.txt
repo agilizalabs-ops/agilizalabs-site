@@ -1,0 +1,26 @@
+# Agiliza Labs — agilizalabs.com.br
+# Buscadores e assistentes de IA são bem-vindos: o conteúdo público pode ser lido e citado.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pagar/
+Disallow: /express/retorno
+Disallow: /express/enviar
+
+# Busca e respostas com IA (citação com link)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /pagar/
+
+Sitemap: https://agilizalabs.com.br/sitemap.xml

@@ -1,0 +1,22 @@
+---
+// Painel desenhado: uma lista com o estado de cada item (matérias do robô, origem das conversas...).
+interface Props {
+  titulo: string;
+  hora: string;
+  descricao: string;
+  itens: { sub: string; titulo: string; estado: string; ok?: boolean }[];
+}
+const { titulo, hora, descricao, itens } = Astro.props;
+---
+
+<div class="painel" role="img" aria-label={descricao}>
+  <div class="painel__topo"><b>{titulo}</b><span>{hora}</span></div>
+  <ul>
+    {itens.map((i) => (
+      <li>
+        <span><small>{i.sub}</small>{i.titulo}</span>
+        <em class:list={[i.ok && 'ok']}>{i.estado}</em>
+      </li>
+    ))}
+  </ul>
+</div>

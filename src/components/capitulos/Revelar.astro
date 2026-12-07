@@ -1,0 +1,20 @@
+---
+// Título que entra palavra por palavra quando chega na tela. Cada palavra sobe de dentro de uma máscara.
+// O texto continua inteiro para leitores de tela e buscadores (as palavras são spans no mesmo elemento).
+interface Props {
+  tag?: 'h1' | 'h2' | 'h3' | 'p';
+  texto: string;
+  id?: string;
+  class?: string;
+}
+const { tag: Tag = 'h2', texto, id, class: classe } = Astro.props;
+const palavras = texto.split(' ');
+---
+
+<Tag id={id} class:list={['revelar', classe]} data-revelar>
+  {palavras.map((p, i) => (
+    <>
+      <span class="rv"><span class="rv__p" style={`--i:${i}`}>{p}</span></span>{i < palavras.length - 1 && ' '}
+    </>
+  ))}
+</Tag>

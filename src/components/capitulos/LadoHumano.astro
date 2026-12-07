@@ -1,0 +1,31 @@
+---
+// 02 · O lado humano: quem está por trás. O retrato abre por uma máscara quando chega na tela.
+// Retrato atual: src/assets/carlos.jpg. Trocar pelo retrato novo (fundo petróleo) quando chegar.
+import { Image } from 'astro:assets';
+import Revelar from './Revelar.astro';
+import { linkWhatsApp } from '../../config';
+import fotoCarlos from '../../assets/carlos.jpg';
+---
+
+<section class="cap cap-humano" id="sobre" data-capitulo data-atmosfera="0" aria-labelledby="sobre-h">
+  <div class="wrap grid humano">
+    <figure class="humano__retrato span-5" data-mascara>
+      <div class="humano__mascara">
+        <Image src={fotoCarlos} alt="Carlos Miguel Lisboa, fundador da Agiliza Labs" widths={[480, 760, 1000]} sizes="(min-width: 1024px) 38vw, 92vw" loading="lazy" />
+      </div>
+      <figcaption class="t-mono">Carlos Miguel Lisboa · fundador</figcaption>
+    </figure>
+
+    <div class="humano__texto span-6 start-7">
+      <p class="cap__n t-mono">02 · Quem constrói</p>
+      <Revelar id="sobre-h" texto="Por trás de cada projeto existe um jeito de pensar." />
+      <span class="traco" data-linha aria-hidden="true"></span>
+      <div class="stack-4 humano__corpo" data-surgir data-acender>
+        <p>Eu sou o Carlos. Me formei em Comércio Exterior e passei mais de 6 anos em negócios internacionais, convivendo com empresas de todo tamanho e de todo jeito de trabalhar.</p>
+        <p>Na IA eu vi a chance de levar para as empresas da região o tipo de ferramenta que antes só as grandes tinham.</p>
+        <p>Cada projeto passa pelas minhas mãos, da primeira conversa ao ajuste depois de pronto. O prazo vem por escrito e a resposta no WhatsApp chega em até 4 horas úteis.</p>
+      </div>
+      <a class="link humano__link" href={linkWhatsApp('Oi, Carlos! Vi o site e quero conversar sobre a minha empresa.')}>Falar com o Carlos no WhatsApp</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+// Frente: sistemas, apps e automações. Hero com o painel do robô de notícias; o que entra ao lado do app da Nova FM.
+import PaginaFrente from '../components/PaginaFrente.astro';
+import Painel from '../components/visuais/Painel.astro';
+import TelasApp from '../components/visuais/TelasApp.astro';
+import { frentePorId } from '../data/frentes';
+import { robo } from '../data/visuais';
+import appProgramacao from '../assets/projetos/programacao.png';
+import appPremios from '../assets/projetos/premios.png';
+---
+
+<PaginaFrente frente={frentePorId('sistemas')} descricaoHero="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação">
+  <Painel slot="hero" titulo="Robô de notícias" hora="Hoje, 14:00" descricao="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação" itens={robo} />
+  <div slot="hero-legenda" class="frente-hero__rodape">
+    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">Em operação</span><span>Jornal Liberdade</span></span>
+    <span class="frente-hero__rodape-titulo">Robô de notícias com aprovação editorial</span>
+  </div>
+  <TelasApp slot="entrega" class="span-6 start-7" telas={[appProgramacao, appPremios]} descricao="Telas de programação e de prêmios do app Android da Nova FM" />
+</PaginaFrente>

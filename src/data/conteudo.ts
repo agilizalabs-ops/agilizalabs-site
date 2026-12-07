@@ -35,6 +35,16 @@ export const duvidas = [
   { p: 'Meu sobrinho faz site. Por que eu pagaria você?', r: 'Ele pode fazer um ótimo site. Comigo vêm junto o SEO, o Google Perfil, o prazo por escrito e alguém que responde quando precisar mudar um preço.' },
 ];
 
+/** Dúvidas da home nova (4 frentes). Respostas curtas, começando pela resposta: viram FAQPage no JSON-LD. */
+export const duvidasHome = [
+  { p: 'Quanto custa um projeto?', r: 'Depende do que a sua empresa precisa. Na conversa de 15 minutos definimos o escopo e você recebe o valor e o prazo por escrito, sem surpresas.' },
+  { p: 'Vejo o resultado antes de pagar tudo?', r: 'Sim. Você aprova a prévia funcionando, num link com dois botões: aprovar ou pedir uma correção. O restante só é cobrado depois que você aprova.' },
+  { p: 'O WhatsApp com IA pode bloquear meu número?', r: 'Não usamos ferramenta pirata. O atendente roda na API oficial do WhatsApp, da Meta, com mensagens aprovadas e a janela de 24 horas respeitada.' },
+  { p: 'O domínio e os dados ficam no meu nome?', r: 'Sim. O domínio é registrado no seu nome e os dados são seus. Se um dia quiser sair, leva tudo.' },
+  { p: 'Vocês garantem primeiro lugar no Google?', r: 'Não. Ninguém controla a posição, e quem promete está chutando. O que fazemos é o trabalho que o Google e as buscas com IA usam para escolher quem mostrar.' },
+  { p: 'Atendem fora de São Bento do Sul?', r: 'Sim. Rio Negrinho e Campo Alegre também pessoalmente; o resto do Brasil por vídeo e WhatsApp.' },
+];
+
 /** Depoimentos reais de clientes. A IA só cita o que estiver aqui; vazio, ela não cita nenhum. */
 export const depoimentos: { nome: string; negocio: string; texto: string }[] = [];
 
