@@ -881,6 +881,24 @@ main > section.cap-abertura {
     padding: calc(var(--nav) + 20px) 0 24px;
     overflow: hidden;
   }
+  /* A lista inteira (as 8 camadas e o texto da ativa) precisa caber na moldura fixa. Em tela baixa (notebook com as
+     barras do navegador, 640 px de altura) ela ia até 774 px e a camada 08 ficava cortada (08/12/2026).
+     Os tamanhos acompanham a altura da tela; em telas altas nada muda. */
+  .cap-camadas h2 {
+    font-size: clamp(26px, min(3.1vw, 5svh), 48px);
+  }
+  .camadas__lista {
+    margin-top: clamp(12px, 2.5svh, var(--s-6));
+  }
+  .camada {
+    padding-block: clamp(4px, 1svh, 10px);
+  }
+  .camada__nome {
+    font-size: clamp(15px, 2.5svh, 18px);
+  }
+  .camada__txt > span {
+    font-size: clamp(13px, 2.2svh, 15px);
+  }
 }
 
 /* ------------------------------------------------------------ 04 trabalhos: o hall */
