@@ -14,7 +14,10 @@ export interface Conversa {
 
 export async function abrirConversa(db: D1Database, id: string | undefined): Promise<Conversa> {
   if (id) {
-    const linha = await db.prepare('SELECT id, mensagens FROM conversas WHERE id = ?').bind(id).first<{ id: string; mensagens: string }>();
+    const linha = await db
+      .prepare('SELECT id, mensagens FROM conversas WHERE id = ?')
+      .bind(id)
+      .first<{ id: string; mensagens: string }>();
     if (linha) return { id: linha.id, mensagens: JSON.parse(linha.mensagens) };
   }
   const nova = { id: crypto.randomUUID(), mensagens: [] };
@@ -26,13 +29,25 @@ export async function abrirConversa(db: D1Database, id: string | undefined): Pro
   return nova;
 }
 
-export async function salvarResposta(db: D1Database, conversa: Conversa, resposta: RespostaAssistente, ms: number) {
+export async function salvarResposta(
+  db: D1Database,
+  conversa: Conversa,
+  resposta: RespostaAssistente,
+  ms: number,
+) {
   await db
     .prepare(
       `UPDATE conversas SET mensagens = ?, atualizada_em = ?, respostas = respostas + 1, tempo_resposta_ms = tempo_resposta_ms + ?,
        motivo = COALESCE(motivo, ?), nao_soube = MAX(nao_soube, ?) WHERE id = ?`,
     )
-    .bind(JSON.stringify(conversa.mensagens), agora().toISOString(), ms, resposta.motivo, resposta.sabe_responder ? 0 : 1, conversa.id)
+    .bind(
+      JSON.stringify(conversa.mensagens),
+      agora().toISOString(),
+      ms,
+      resposta.motivo,
+      resposta.sabe_responder ? 0 : 1,
+      conversa.id,
+    )
     .run();
 }
 
@@ -54,7 +69,19 @@ export async function salvarContato(db: D1Database, c: NovoContato) {
         `INSERT INTO contatos (id, criado_em, expira_em, conversa_id, nome, whatsapp, email, tipo_negocio, aceite_texto, aceite_em, resumo)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .bind(crypto.randomUUID(), hoje, daquiA(365), c.conversaId ?? null, c.nome, c.whatsapp, c.email, c.tipoNegocio, c.aceiteTexto, hoje, c.resumo),
+      .bind(
+        crypto.randomUUID(),
+        hoje,
+        daquiA(365),
+        c.conversaId ?? null,
+        c.nome,
+        c.whatsapp,
+        c.email,
+        c.tipoNegocio,
+        c.aceiteTexto,
+        hoje,
+        c.resumo,
+      ),
     db.prepare('UPDATE conversas SET virou_contato = 1 WHERE id = ?').bind(c.conversaId ?? ''),
   ]);
 }
@@ -89,7 +116,17 @@ export async function reservarHorario(db: D1Database, a: NovoAgendamento): Promi
       .prepare(
         `INSERT INTO agendamentos (id, criado_em, expira_em, inicio, formato, plano, nome, whatsapp, whatsapp_digitos) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
-      .bind(id, agora().toISOString(), daquiA(365), a.inicio, a.formato, a.plano, a.nome, a.whatsapp, digitos(a.whatsapp))
+      .bind(
+        id,
+        agora().toISOString(),
+        daquiA(365),
+        a.inicio,
+        a.formato,
+        a.plano,
+        a.nome,
+        a.whatsapp,
+        digitos(a.whatsapp),
+      )
       .run();
     return id;
   } catch (erro) {
@@ -112,7 +149,10 @@ export async function salvarAvaliacao(db: D1Database, conversaId: string, nota: 
 
 export async function mensagensDaConversa(db: D1Database, id: string | undefined): Promise<Mensagem[]> {
   if (!id) return [];
-  const linha = await db.prepare('SELECT mensagens FROM conversas WHERE id = ?').bind(id).first<{ mensagens: string }>();
+  const linha = await db
+    .prepare('SELECT mensagens FROM conversas WHERE id = ?')
+    .bind(id)
+    .first<{ mensagens: string }>();
   return linha ? JSON.parse(linha.mensagens) : [];
 }
 
@@ -135,8 +175,16 @@ export async function resumoDaSemana(db: D1Database) {
          FROM conversas WHERE criada_em >= ? AND respostas > 0`,
       )
       .bind(desde),
-    db.prepare('SELECT motivo, COUNT(*) AS n FROM conversas WHERE criada_em >= ? AND motivo IS NOT NULL GROUP BY motivo ORDER BY n DESC').bind(desde),
-    db.prepare('SELECT mensagens FROM conversas WHERE criada_em >= ? AND nao_soube = 1 ORDER BY criada_em DESC LIMIT 10').bind(desde),
+    db
+      .prepare(
+        'SELECT motivo, COUNT(*) AS n FROM conversas WHERE criada_em >= ? AND motivo IS NOT NULL GROUP BY motivo ORDER BY n DESC',
+      )
+      .bind(desde),
+    db
+      .prepare(
+        'SELECT mensagens FROM conversas WHERE criada_em >= ? AND nao_soube = 1 ORDER BY criada_em DESC LIMIT 10',
+      )
+      .bind(desde),
     // Contatos que completam 3, 6 ou 9 meses nesta semana: hora de relembrar.
     db.prepare(
       `SELECT nome, whatsapp, tipo_negocio, criado_em FROM contatos
@@ -145,5 +193,11 @@ export async function resumoDaSemana(db: D1Database) {
     ),
     db.prepare('SELECT COUNT(*) AS n FROM agendamentos WHERE criado_em >= ?').bind(desde),
   ]);
-  return { totais: totais.results[0] as Record<string, number | null>, motivos: motivos.results, naoSoube: naoSoube.results, lembrar: lembrar.results, agendamentos: Number((agendados.results[0] as { n: number }).n) };
+  return {
+    totais: totais.results[0] as Record<string, number | null>,
+    motivos: motivos.results,
+    naoSoube: naoSoube.results,
+    lembrar: lembrar.results,
+    agendamentos: Number((agendados.results[0] as { n: number }).n),
+  };
 }

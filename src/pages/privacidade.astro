@@ -11,10 +11,14 @@ import { site, linkWhatsApp } from '../config';
 >
   <header class="privacidade-hero">
     <div class="wrap">
-      <a class="frente-trilha t-mono" href="/">← Voltar para o início</a>
+      <a class="frente-trilha t-mono" href="/">
+        ← Voltar para o início
+      </a>
       <p class="cap__n t-mono">Transparência e LGPD</p>
       <h1>Política de privacidade</h1>
-      <p class="privacidade-meta t-mono">Atualizada em 06/12/2026 · {site.nome} · CNPJ {site.cnpj}</p>
+      <p class="privacidade-meta t-mono">
+        Atualizada em 06/12/2026 · {site.nome} · CNPJ {site.cnpj}
+      </p>
     </div>
   </header>
 
@@ -24,34 +28,72 @@ import { site, linkWhatsApp } from '../config';
         <section>
           <h2>Quem somos</h2>
           <p>
-            {site.nome}{site.cnpj && `, CNPJ ${site.cnpj}`}, com sede em {site.cidade} - {site.uf}. Para qualquer assunto sobre os seus dados pessoais, fale com a gente pelo <a href={linkWhatsApp('Oi! Tenho uma dúvida sobre os meus dados.')}>WhatsApp</a>{site.email && <> ou pelo e-mail <a href={`mailto:${site.email}`}>{site.email}</a></>}.
+            {site.nome}
+            {site.cnpj && `, CNPJ ${site.cnpj}`}, com sede em {site.cidade} - {site.uf}. Para qualquer assunto
+            sobre os seus dados pessoais, fale com a gente pelo{' '}
+            <a href={linkWhatsApp('Oi! Tenho uma dúvida sobre os meus dados.')}>WhatsApp</a>
+            {site.email && (
+              <>
+                {' '}
+                ou pelo e-mail <a href={`mailto:${site.email}`}>{site.email}</a>
+              </>
+            )}
+            .
           </p>
         </section>
 
         <section>
           <h2>O que este site coleta</h2>
-          <p>Este site não usa cookies de rastreamento nem pixels de publicidade de terceiros sem o seu consentimento. Quando você clica em um botão de WhatsApp, a conversa acontece diretamente no aplicativo do WhatsApp, sob a política de privacidade da Meta.</p>
+          <p>
+            Este site não usa cookies de rastreamento nem pixels de publicidade de terceiros sem o seu
+            consentimento. Quando você clica em um botão de WhatsApp, a conversa acontece diretamente no
+            aplicativo do WhatsApp, sob a política de privacidade da Meta.
+          </p>
         </section>
 
         <section>
           <h2>Assistente com IA</h2>
-          <p>O assistente nesta página é uma inteligência artificial. O que você escreve para ele é processado pela Anthropic (provedora do modelo de IA) e pela Cloudflare (infraestrutura do site) exclusivamente para gerar a resposta. Guardamos o texto das conversas por 90 dias para melhorar o atendimento e apagamos automaticamente depois desse prazo. Se você usar o microfone, o reconhecimento de voz acontece no seu próprio navegador e apenas o texto é enviado.</p>
-          <p>Se você pedir uma proposta pelo assistente, guardamos seu nome, WhatsApp, e-mail, tipo de negócio, o aceite marcado e um resumo da conversa por até 12 meses. Você pode revogar esse aceite ou pedir a exclusão dos dados a qualquer momento.</p>
+          <p>
+            O assistente nesta página é uma inteligência artificial. O que você escreve para ele é processado
+            pela Anthropic (provedora do modelo de IA) e pela Cloudflare (infraestrutura do site)
+            exclusivamente para gerar a resposta. Guardamos o texto das conversas por 90 dias para melhorar o
+            atendimento e apagamos automaticamente depois desse prazo. Se você usar o microfone, o
+            reconhecimento de voz acontece no seu próprio navegador e apenas o texto é enviado.
+          </p>
+          <p>
+            Se você pedir uma proposta pelo assistente, guardamos seu nome, WhatsApp, e-mail, tipo de negócio,
+            o aceite marcado e um resumo da conversa por até 12 meses. Você pode revogar esse aceite ou pedir
+            a exclusão dos dados a qualquer momento.
+          </p>
         </section>
 
         <section>
           <h2>Atendimento no WhatsApp (API Oficial da Meta)</h2>
-          <p>Nos projetos de atendimento com IA no WhatsApp, a Agiliza Labs atua como operadora técnica pela API oficial da Meta (WhatsApp Business Platform) em nome da empresa cliente. As mensagens são processadas somente para responder dúvidas, realizar agendamentos ou encaminhar o atendimento à equipe humana do cliente, respeitando opt-in, modelos aprovados e a janela de 24 horas da Meta.</p>
+          <p>
+            Nos projetos de atendimento com IA no WhatsApp, a Agiliza Labs atua como operadora técnica pela
+            API oficial da Meta (WhatsApp Business Platform) em nome da empresa cliente. As mensagens são
+            processadas somente para responder dúvidas, realizar agendamentos ou encaminhar o atendimento à
+            equipe humana do cliente, respeitando opt-in, modelos aprovados e a janela de 24 horas da Meta.
+          </p>
         </section>
 
         <section>
           <h2>Agendamento de conversa</h2>
-          <p>Quando você marca uma conversa pelo site, criamos um evento no Google Agenda do Carlos com o seu nome, WhatsApp, e-mail, tipo de negócio, o assunto selecionado e o resumo da conversa com o assistente, se houver. Guardamos o registro do agendamento por até 12 meses.</p>
+          <p>
+            Quando você marca uma conversa pelo site, criamos um evento no Google Agenda do Carlos com o seu
+            nome, WhatsApp, e-mail, tipo de negócio, o assunto selecionado e o resumo da conversa com o
+            assistente, se houver. Guardamos o registro do agendamento por até 12 meses.
+          </p>
         </section>
 
         <section>
           <h2>Pagamentos</h2>
-          <p>Clientes recebem um link de pagamento individual. Ao pagar, seu nome, e-mail e telefone são enviados à InfinitePay (CloudWalk), que processa o Pix ou cartão sob a política de privacidade própria. A Agiliza Labs não acessa nem armazena dados do seu cartão; recebemos apenas a confirmação do pagamento.</p>
+          <p>
+            Clientes recebem um link de pagamento individual. Ao pagar, seu nome, e-mail e telefone são
+            enviados à InfinitePay (CloudWalk), que processa o Pix ou cartão sob a política de privacidade
+            própria. A Agiliza Labs não acessa nem armazena dados do seu cartão; recebemos apenas a
+            confirmação do pagamento.
+          </p>
         </section>
 
         <section>
@@ -60,19 +102,49 @@ import { site, linkWhatsApp } from '../config';
             <li>Nome, telefone e informações enviadas na conversa, para responder e preparar a proposta.</li>
             <li>Materiais e dados do seu negócio compartilhados para a construção do projeto.</li>
           </ul>
-          <p>Usamos esses dados apenas para atender ao seu pedido e, caso você se torne cliente, para cumprir o contrato e emitir notas fiscais. Não vendemos nem compartilhamos dados com terceiros para publicidade.</p>
+          <p>
+            Usamos esses dados apenas para atender ao seu pedido e, caso você se torne cliente, para cumprir o
+            contrato e emitir notas fiscais. Não vendemos nem compartilhamos dados com terceiros para
+            publicidade.
+          </p>
         </section>
 
         <section>
           <h2>Por quanto tempo guardamos</h2>
-          <p>Conversas com o assistente: 90 dias. Contatos e agendamentos feitos pelo site: até 12 meses. Demais dados comerciais e contratuais: enquanto houver conversa ou contrato ativo e, após o encerramento, pelo prazo exigido por lei para documentos fiscais.</p>
+          <p>
+            Conversas com o assistente: 90 dias. Contatos e agendamentos feitos pelo site: até 12 meses.
+            Demais dados comerciais e contratuais: enquanto houver conversa ou contrato ativo e, após o
+            encerramento, pelo prazo exigido por lei para documentos fiscais.
+          </p>
         </section>
 
         <section id="exclusao">
           <h2>Seus direitos e exclusão de dados</h2>
-          <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode solicitar confirmação de tratamento, acesso, correção, portabilidade, revogação de consentimento ou <strong>exclusão definitiva dos seus dados</strong> a qualquer momento, salvo obrigações legais de guarda.</p>
-          <p>Para solicitar a exclusão dos seus dados (inclusive registros de conversas no WhatsApp operadas pela Agiliza Labs), envie uma mensagem pelo <a href={linkWhatsApp('Oi! Quero solicitar a exclusão dos meus dados pessoais.')}>WhatsApp</a>{site.email && <> ou para <a href={`mailto:${site.email}?subject=Exclus%C3%A3o%20de%20dados%20pessoais`}>{site.email}</a></>}. Atendemos a solicitação em até 5 dias úteis.</p>
-          <p>Se não quiser mais receber mensagens, basta responder "não quero receber" em qualquer conversa que interrompemos imediatamente.</p>
+          <p>
+            Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode solicitar confirmação de
+            tratamento, acesso, correção, portabilidade, revogação de consentimento ou{' '}
+            <strong>exclusão definitiva dos seus dados</strong> a qualquer momento, salvo obrigações legais de
+            guarda.
+          </p>
+          <p>
+            Para solicitar a exclusão dos seus dados (inclusive registros de conversas no WhatsApp operadas
+            pela Agiliza Labs), envie uma mensagem pelo{' '}
+            <a href={linkWhatsApp('Oi! Quero solicitar a exclusão dos meus dados pessoais.')}>WhatsApp</a>
+            {site.email && (
+              <>
+                {' '}
+                ou para{' '}
+                <a href={`mailto:${site.email}?subject=Exclus%C3%A3o%20de%20dados%20pessoais`}>
+                  {site.email}
+                </a>
+              </>
+            )}
+            . Atendemos a solicitação em até 5 dias úteis.
+          </p>
+          <p>
+            Se não quiser mais receber mensagens, basta responder "não quero receber" em qualquer conversa que
+            interrompemos imediatamente.
+          </p>
         </section>
       </article>
     </div>

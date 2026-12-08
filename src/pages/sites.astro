@@ -14,12 +14,29 @@ const casosNoAr = casos.filter((c) => c.status === 'no ar');
 ---
 
 <PaginaFrente frente={frentePorId('sites')} classeHero="vitrine">
-  <Vitrine slot="hero" tela={portalSite} endereco="portalnovafmsbs.com.br" celular={appNoticias} descricao="Portal de notícias da Nova FM aberto no navegador, com o app da rádio no celular" prioridade />
+  <Vitrine
+    slot="hero"
+    tela={portalSite}
+    endereco="portalnovafmsbs.com.br"
+    celular={appNoticias}
+    descricao="Portal de notícias da Nova FM aberto no navegador, com o app da rádio no celular"
+    prioridade
+  />
   <div slot="hero-legenda" class="frente-hero__rodape">
-    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">No ar</span><span>Portal de notícias</span></span>
+    <span class="frente-hero__rodape-meta t-mono">
+      <span class="ly-live">No ar</span>
+      <span>Portal de notícias</span>
+    </span>
     <span class="frente-hero__rodape-titulo">Portal da Nova FM, São Bento do Sul</span>
   </div>
-  <div slot="entrega" class="span-6 start-7 palco palco--alto visual-claro" role="img" aria-label="Resultado da Agiliza Labs na busca do Google, com as perguntas frequentes abaixo"><ResultadoBusca /></div>
+  <div
+    slot="entrega"
+    class="span-6 start-7 palco palco--alto visual-claro"
+    role="img"
+    aria-label="Resultado da Agiliza Labs na busca do Google, com as perguntas frequentes abaixo"
+  >
+    <ResultadoBusca />
+  </div>
 
   <section slot="cases" class="frente-sec frente-cases" aria-labelledby="cases-sites-h">
     <div class="wrap">
@@ -30,8 +47,21 @@ const casosNoAr = casos.filter((c) => c.status === 'no ar');
       <div class="frente-cases__grid">
         {casosNoAr.map((c) => (
           <article class="case-card">
-            <a class="case-card__tela" href={c.link} target="_blank" rel="noopener" data-cursor="Entrar" aria-label={`Abrir o site de ${c.nome}`}>
-              <Image src={c.tela} alt={`Tela inicial do site ${c.nome}`} widths={[480, 760]} sizes="(min-width: 900px) 46vw, 94vw" loading="lazy" />
+            <a
+              class="case-card__tela"
+              href={c.link}
+              target="_blank"
+              rel="noopener"
+              data-cursor="Entrar"
+              aria-label={`Abrir o site de ${c.nome}`}
+            >
+              <Image
+                src={c.tela}
+                alt={`Tela inicial do site ${c.nome}`}
+                widths={[480, 760]}
+                sizes="(min-width: 900px) 46vw, 94vw"
+                loading="lazy"
+              />
             </a>
             <div class="case-card__corpo">
               <p class="case-card__meta t-mono">
@@ -41,10 +71,13 @@ const casosNoAr = casos.filter((c) => c.status === 'no ar');
               <h3>{c.nome}</h3>
               <p class="case-card__solucao">{c.solucao}</p>
               <ul class="case-card__tags" aria-label={`Recursos de ${c.nome}`}>
-                {c.funcoes.slice(0, 4).map((f) => <li class="t-mono">{f}</li>)}
+                {c.funcoes.slice(0, 4).map((f) => (
+                  <li class="t-mono">{f}</li>
+                ))}
               </ul>
               <a class="link" href={c.link} target="_blank" rel="noopener" data-cursor="Entrar">
-                Visitar {c.endereco}<span class="sr-only"> (abre em nova aba)</span>
+                Visitar {c.endereco}
+                <span class="sr-only"> (abre em nova aba)</span>
               </a>
             </div>
           </article>

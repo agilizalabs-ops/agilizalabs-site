@@ -4,14 +4,26 @@ import { site } from '../../config';
 import { duvidasHome } from '../../data/conteudo';
 ---
 
-<div class="busca" role="img" aria-label="Resultado da Agiliza Labs na busca do Google, com as perguntas frequentes abaixo">
+<div
+  class="busca"
+  role="img"
+  aria-label="Resultado da Agiliza Labs na busca do Google, com as perguntas frequentes abaixo"
+>
   <div class="busca__fonte">
     <img src="/favicon.svg" alt="" width="28" height="28" />
-    <span><b>{site.nome}</b><small>{site.url.replace('https://', '')}</small></span>
+    <span>
+      <b>{site.nome}</b>
+      <small>{site.url.replace('https://', '')}</small>
+    </span>
   </div>
   <p class="busca__titulo">Agiliza Labs: sites, sistemas e IA para empresas de São Bento do Sul</p>
-  <p class="busca__texto">Sites sob medida, sistemas e automações, atendimento com IA no WhatsApp pela API oficial da Meta e presença no Google e na Meta.</p>
+  <p class="busca__texto">
+    Sites sob medida, sistemas e automações, atendimento com IA no WhatsApp pela API oficial da Meta e
+    presença no Google e na Meta.
+  </p>
   <ul class="busca__perguntas">
-    {duvidasHome.slice(0, 3).map((d) => <li>{d.p}</li>)}
+    {duvidasHome.slice(0, 3).map((d) => (
+      <li>{d.p}</li>
+    ))}
   </ul>
 </div>

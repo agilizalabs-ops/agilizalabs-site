@@ -63,7 +63,8 @@ async function programa(gl: WebGL2RenderingContext): Promise<WebGLProgram | null
   gl.linkProgram(p);
   const paralelo = gl.getExtension('KHR_parallel_shader_compile');
   if (paralelo) {
-    while (!gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR)) await new Promise(requestAnimationFrame);
+    while (!gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR))
+      await new Promise(requestAnimationFrame);
   }
   return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
 }
@@ -134,7 +135,10 @@ export async function iniciarVoid(tela: HTMLCanvasElement): Promise<void> {
     pedido = 0;
     if (!visivel || document.hidden) return;
     // No toque, 30 quadros por segundo bastam para uma névoa lenta e poupam a bateria.
-    if (mouse || agora - ultimo > 31) { ultimo = agora; desenhar(agora); }
+    if (mouse || agora - ultimo > 31) {
+      ultimo = agora;
+      desenhar(agora);
+    }
     pedido = requestAnimationFrame(laco);
   };
   const retomar = () => {
@@ -145,26 +149,41 @@ export async function iniciarVoid(tela: HTMLCanvasElement): Promise<void> {
   desenhar(performance.now());
   tela.classList.add('is-pronto');
   if (parado) {
-    new ResizeObserver(() => { medir(); desenhar(performance.now()); }).observe(tela);
+    new ResizeObserver(() => {
+      medir();
+      desenhar(performance.now());
+    }).observe(tela);
     return;
   }
 
   new ResizeObserver(medir).observe(tela);
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; retomar(); }).observe(tela);
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    retomar();
+  }).observe(tela);
   document.addEventListener('visibilitychange', retomar);
   if (mouse) {
     const area = tela.parentElement ?? tela;
-    area.addEventListener('pointermove', (e) => {
-      const caixa = tela.getBoundingClientRect();
-      alvo.x = (e.clientX - caixa.left) / caixa.width;
-      alvo.y = 1 - (e.clientY - caixa.top) / caixa.height;
-      forcaAlvo = 1;
-    }, { passive: true });
-    area.addEventListener('pointerleave', () => { forcaAlvo = 0; });
+    area.addEventListener(
+      'pointermove',
+      (e) => {
+        const caixa = tela.getBoundingClientRect();
+        alvo.x = (e.clientX - caixa.left) / caixa.width;
+        alvo.y = 1 - (e.clientY - caixa.top) / caixa.height;
+        forcaAlvo = 1;
+      },
+      { passive: true },
+    );
+    area.addEventListener('pointerleave', () => {
+      forcaAlvo = 0;
+    });
   } else {
     // Sem mouse, a luz passeia sozinha, devagar.
     forcaAlvo = 0.55;
-    setInterval(() => { alvo.x = 0.25 + Math.random() * 0.5; alvo.y = 0.3 + Math.random() * 0.4; }, 4000);
+    setInterval(() => {
+      alvo.x = 0.25 + Math.random() * 0.5;
+      alvo.y = 0.3 + Math.random() * 0.4;
+    }, 4000);
   }
   retomar();
 }

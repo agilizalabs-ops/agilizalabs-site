@@ -5,7 +5,13 @@
 //   onde a aurora acende.
 // Param fora da tela e com a aba escondida; com "reduzir movimento", um quadro parado.
 
-interface Grao { x: number; y: number; r: number; v: number; fase: number }
+interface Grao {
+  x: number;
+  y: number;
+  r: number;
+  v: number;
+  fase: number;
+}
 
 function animar(tela: HTMLCanvasElement): void {
   const ctx = tela.getContext('2d');
@@ -19,7 +25,8 @@ function animar(tela: HTMLCanvasElement): void {
   let pedido = 0;
 
   // Poeira: mais grãos embaixo (a raiz quadrada empurra para o fim). Céu: mais estrelas em cima.
-  const altitude = () => (ceu ? altura * 0.7 * Math.random() ** 1.6 : altura * (0.25 + 0.75 * Math.sqrt(Math.random())));
+  const altitude = () =>
+    ceu ? altura * 0.7 * Math.random() ** 1.6 : altura * (0.25 + 0.75 * Math.sqrt(Math.random()));
 
   const semear = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -43,7 +50,10 @@ function animar(tela: HTMLCanvasElement): void {
     ctx.fillStyle = '#f6f6f1';
     for (const g of graos) {
       g.y -= g.v * dt;
-      if (!ceu && g.y < altura * 0.2) { g.y = altura + 4; g.x = Math.random() * largura; }
+      if (!ceu && g.y < altura * 0.2) {
+        g.y = altura + 4;
+        g.x = Math.random() * largura;
+      }
       const brilho = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * (ceu ? 0.0008 : 0.0012) + g.fase));
       const presenca = ceu ? 1 - g.y / (altura * 0.75) : Math.min(1, (g.y - altura * 0.2) / (altura * 0.3));
       ctx.globalAlpha = Math.max(0, brilho * presenca * 0.85);
@@ -60,12 +70,23 @@ function animar(tela: HTMLCanvasElement): void {
     desenhar(t, dt);
     pedido = visivel && !document.hidden ? requestAnimationFrame(quadro) : 0;
   };
-  const tocar = () => { if (!parado && visivel && !pedido) { antes = 0; pedido = requestAnimationFrame(quadro); } };
+  const tocar = () => {
+    if (!parado && visivel && !pedido) {
+      antes = 0;
+      pedido = requestAnimationFrame(quadro);
+    }
+  };
 
   semear();
   desenhar(0, 0);
-  new ResizeObserver(() => { semear(); desenhar(performance.now(), 0); }).observe(tela);
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; tocar(); }).observe(tela);
+  new ResizeObserver(() => {
+    semear();
+    desenhar(performance.now(), 0);
+  }).observe(tela);
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    tocar();
+  }).observe(tela);
   document.addEventListener('visibilitychange', tocar);
 }
 

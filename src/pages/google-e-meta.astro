@@ -14,12 +14,32 @@ const creditos = {
 ---
 
 <PaginaFrente frente={frentePorId('google-meta')} classeHero="foto" creditos={creditos}>
-  <Image slot="hero" src={igrejaMatriz} alt="Torres da Igreja Matriz de São Bento do Sul ao pôr do sol" width={1280} loading="eager" fetchpriority="high" />
+  <Image
+    slot="hero"
+    src={igrejaMatriz}
+    alt="Torres da Igreja Matriz de São Bento do Sul ao pôr do sol"
+    width={1280}
+    loading="eager"
+    fetchpriority="high"
+  />
   <div slot="hero-legenda" class="frente-hero__rodape">
-    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">Perfil completo</span><span>Google</span></span>
+    <span class="frente-hero__rodape-meta t-mono">
+      <span class="ly-live">Perfil completo</span>
+      <span>Google</span>
+    </span>
     <span class="frente-hero__rodape-titulo">Categoria, fotos, horário e serviços</span>
   </div>
-  <div slot="entrega" class="span-6 start-7 palco palco--alto visual-claro" role="img" aria-label="Conversas no WhatsApp, cada uma com a origem registrada: Google Perfil, anúncio no Google, Instagram ou site">
-    <Painel titulo="Conversas de hoje" hora="WhatsApp" descricao="Conversas no WhatsApp, cada uma com a origem registrada: Google Perfil, anúncio no Google, Instagram ou site" itens={origens} />
+  <div
+    slot="entrega"
+    class="span-6 start-7 palco palco--alto visual-claro"
+    role="img"
+    aria-label="Conversas no WhatsApp, cada uma com a origem registrada: Google Perfil, anúncio no Google, Instagram ou site"
+  >
+    <Painel
+      titulo="Conversas de hoje"
+      hora="WhatsApp"
+      descricao="Conversas no WhatsApp, cada uma com a origem registrada: Google Perfil, anúncio no Google, Instagram ou site"
+      itens={origens}
+    />
   </div>
 </PaginaFrente>

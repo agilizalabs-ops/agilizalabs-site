@@ -8,9 +8,15 @@ export const prerender = false;
 // O link de envio só sai para o navegador que fez a compra (cookie gravado no checkout); para os outros, só "pago: sim/não".
 export const GET: APIRoute = async ({ url, request }) => {
   const id = url.searchParams.get('pedido') ?? '';
-  if (!(await env.LIMITE_EXPRESS.limit({ key: `status:${id.slice(0, 50)}` })).success) return Response.json({ pago: false, espere: true }, { status: 429 });
+  if (!(await env.LIMITE_EXPRESS.limit({ key: `status:${id.slice(0, 50)}` })).success)
+    return Response.json({ pago: false, espere: true }, { status: 429 });
   const pedido = id.startsWith('express-') ? await lerPedido(env.DB, id) : null;
   const pago = Boolean(pedido?.pagoEm);
-  const corpo = !pago || !pedido ? { pago: false } : mesmoNavegador(request, pedido) ? { pago, negocio: pedido.negocio, linkEnvio: linkEnvio(pedido.codigo!) } : { pago };
+  const corpo =
+    !pago || !pedido
+      ? { pago: false }
+      : mesmoNavegador(request, pedido)
+        ? { pago, negocio: pedido.negocio, linkEnvio: linkEnvio(pedido.codigo!) }
+        : { pago };
   return Response.json(corpo, { headers: { 'Cache-Control': 'no-store' } });
 };

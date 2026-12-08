@@ -26,7 +26,9 @@ export interface Config {
 
 export async function responder(historico: Mensagem[], config: Config): Promise<RespostaAssistente> {
   if (!config.chave) throw new Error('ANTHROPIC_API_KEY não configurada.');
-  const esforco: Esforco = (ESFORCOS as readonly string[]).includes(config.esforco) ? (config.esforco as Esforco) : 'low';
+  const esforco: Esforco = (ESFORCOS as readonly string[]).includes(config.esforco)
+    ? (config.esforco as Esforco)
+    : 'low';
   const client = new Anthropic({ apiKey: config.chave, maxRetries: 1, timeout: 60_000 });
 
   const resposta = await client.messages.parse({

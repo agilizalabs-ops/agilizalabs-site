@@ -8,35 +8,43 @@ import Revelar from './Revelar.astro';
 const camadas = [
   {
     nome: 'Design e marca',
-    texto: 'Tudo começa pela marca do cliente: pesquisa, referências e identidade. Cada projeto é pessoal e intransferível, nada de cara de template.',
+    texto:
+      'Tudo começa pela marca do cliente: pesquisa, referências e identidade. Cada projeto é pessoal e intransferível, nada de cara de template.',
   },
   {
     nome: 'Interface',
-    texto: 'As telas são o resultado dessa busca. Sites e sistemas com a cara de quem usa, pensados primeiro para o celular.',
+    texto:
+      'As telas são o resultado dessa busca. Sites e sistemas com a cara de quem usa, pensados primeiro para o celular.',
   },
   {
     nome: 'Arquitetura',
-    texto: 'Para cada caso, a estrutura que atende melhor: site leve, sistema com banco de dados, app ou automação. A complexidade fica onde precisa estar.',
+    texto:
+      'Para cada caso, a estrutura que atende melhor: site leve, sistema com banco de dados, app ou automação. A complexidade fica onde precisa estar.',
   },
   {
     nome: 'Dados e segurança',
-    texto: 'Os dados dos seus clientes tratados com cuidado: conexão criptografada, acesso só para quem precisa, cópias de segurança e a LGPD considerada desde o início.',
+    texto:
+      'Os dados dos seus clientes tratados com cuidado: conexão criptografada, acesso só para quem precisa, cópias de segurança e a LGPD considerada desde o início.',
   },
   {
     nome: 'Automação',
-    texto: 'O que se repete no dia a dia passa a acontecer sozinho: confirmações, lembretes, relatórios. Menos planilha, mais tempo para o que importa.',
+    texto:
+      'O que se repete no dia a dia passa a acontecer sozinho: confirmações, lembretes, relatórios. Menos planilha, mais tempo para o que importa.',
   },
   {
     nome: 'IA',
-    texto: 'Uma extensão da sua empresa que atende 24 horas, responde com o que você ensinou e chama uma pessoa quando precisa.',
+    texto:
+      'Uma extensão da sua empresa que atende 24 horas, responde com o que você ensinou e chama uma pessoa quando precisa.',
   },
   {
     nome: 'Integrações',
-    texto: 'Os sistemas que você já usa (WhatsApp oficial, Google, pagamentos, sistema de gestão) conectados e trabalhando juntos.',
+    texto:
+      'Os sistemas que você já usa (WhatsApp oficial, Google, pagamentos, sistema de gestão) conectados e trabalhando juntos.',
   },
   {
     nome: 'Performance',
-    texto: 'Nota mínima de 90 no teste de velocidade do Google, no celular e no computador. Rápido é o padrão, não o extra.',
+    texto:
+      'Nota mínima de 90 no teste de velocidade do Google, no celular e no computador. Rápido é o padrão, não o extra.',
   },
 ];
 
@@ -92,7 +100,14 @@ const desenhos = [
 ];
 ---
 
-<section class="cap cap-camadas" id="camadas" data-capitulo data-camadas data-atmosfera="0.35" aria-labelledby="camadas-h">
+<section
+  class="cap cap-camadas"
+  id="camadas"
+  data-capitulo
+  data-camadas
+  data-atmosfera="0.35"
+  aria-labelledby="camadas-h"
+>
   <div class="camadas__fixo">
     <div class="wrap grid camadas">
       <div class="camadas__texto span-5">
@@ -103,7 +118,9 @@ const desenhos = [
             <li class="camada" data-camada={i}>
               <span class="camada__n t-mono">{String(i + 1).padStart(2, '0')}</span>
               <span class="camada__nome">{c.nome}</span>
-              <span class="camada__txt"><span>{c.texto}</span></span>
+              <span class="camada__txt">
+                <span>{c.texto}</span>
+              </span>
             </li>
           ))}
         </ol>
@@ -111,12 +128,25 @@ const desenhos = [
       <div class="pilha span-7 start-6" aria-hidden="true">
         {desenhos.map((d, i) => (
           <div class="placa" data-camada={i} style={`--k:${i}`}>
-            <span class="placa__rotulo t-mono">{String(i + 1).padStart(2, '0')} {camadas[i].nome}</span>
-            <svg viewBox="0 0 240 150" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" set:html={d} />
+            <span class="placa__rotulo t-mono">
+              {String(i + 1).padStart(2, '0')} {camadas[i].nome}
+            </span>
+            <svg
+              viewBox="0 0 240 150"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              set:html={d}
+            />
           </div>
         ))}
       </div>
-      <svg class="conector" aria-hidden="true"><path class="conector__linha" /><circle class="conector__ponto" r="3.5" /></svg>
+      <svg class="conector" aria-hidden="true">
+        <path class="conector__linha" />
+        <circle class="conector__ponto" r="3.5" />
+      </svg>
     </div>
   </div>
 </section>

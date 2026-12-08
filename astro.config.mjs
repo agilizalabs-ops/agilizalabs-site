@@ -15,8 +15,8 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' },
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
 
-  adapter: cloudflare()
+  adapter: cloudflare(),
 });

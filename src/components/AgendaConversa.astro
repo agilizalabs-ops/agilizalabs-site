@@ -7,15 +7,36 @@ import { linkWhatsApp } from '../config';
 ---
 
 <agenda-conversa>
-  <dialog data-dialogo class="m-auto w-[min(100%-1.5rem,36rem)] overflow-hidden rounded-3xl bg-papel p-0 text-tinta shadow-2xl backdrop:bg-tinta/70 backdrop:backdrop-blur-sm" aria-labelledby="agenda-titulo">
+  <dialog
+    data-dialogo
+    class="m-auto w-[min(100%-1.5rem,36rem)] overflow-hidden rounded-3xl bg-papel p-0 text-tinta shadow-2xl backdrop:bg-tinta/70 backdrop:backdrop-blur-sm"
+    aria-labelledby="agenda-titulo"
+  >
     <div class="flex max-h-[92dvh] flex-col">
       <header class="escuro flex items-start justify-between gap-3 bg-tinta px-6 py-5 text-papel">
         <div>
-          <h2 id="agenda-titulo" class="text-xl font-semibold">Agendar conversa sobre o plano</h2>
+          <h2 id="agenda-titulo" class="text-xl font-semibold">
+            Agendar conversa sobre o plano
+          </h2>
           <p data-plano class="mt-1 text-sm text-nevoa-escura"></p>
         </div>
-        <button type="button" data-fechar class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-lima hover:text-lima" aria-label="Fechar">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <button
+          type="button"
+          data-fechar
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-lima hover:text-lima"
+          aria-label="Fechar"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
         </button>
       </header>
 
@@ -26,12 +47,16 @@ import { linkWhatsApp } from '../config';
         </div>
         <div data-falhou hidden class="space-y-3">
           <p data-falhou-texto class="text-grafite"></p>
-          <a data-whatsapp class="botao-principal" href={linkWhatsApp()} target="_blank" rel="noopener">Combinar pelo WhatsApp</a>
+          <a data-whatsapp class="botao-principal" href={linkWhatsApp()} target="_blank" rel="noopener">
+            Combinar pelo WhatsApp
+          </a>
         </div>
 
         <form id="agenda-form" data-form hidden class="space-y-7" novalidate>
           <section aria-labelledby="ag-sugestao-titulo">
-            <h3 id="ag-sugestao-titulo" class="sr-only">Horário sugerido</h3>
+            <h3 id="ag-sugestao-titulo" class="sr-only">
+              Horário sugerido
+            </h3>
             <button type="button" data-sugestao class="ag-sugestao">
               <span class="flex items-center gap-2 text-sm text-nevoa-escura">
                 <span class="ag-pulso" aria-hidden="true"></span>
@@ -40,20 +65,33 @@ import { linkWhatsApp } from '../config';
               <span class="mt-2 flex items-end justify-between gap-4">
                 <span>
                   <span data-sugestao-dia class="capitalize-first block text-lg text-papel"></span>
-                  <span data-sugestao-hora class="block text-5xl font-bold leading-none tracking-tight text-lima"></span>
+                  <span
+                    data-sugestao-hora
+                    class="block text-5xl font-bold leading-none tracking-tight text-lima"
+                  ></span>
                 </span>
-                <span data-sugestao-acao class="ag-sugestao-acao">Quero esse</span>
+                <span data-sugestao-acao class="ag-sugestao-acao">
+                  Quero esse
+                </span>
               </span>
             </button>
           </section>
 
           <section aria-labelledby="ag-calendario-titulo">
             <div class="flex items-baseline justify-between gap-3">
-              <h3 id="ag-calendario-titulo" class="font-medium">Ou escolha o dia</h3>
+              <h3 id="ag-calendario-titulo" class="font-medium">
+                Ou escolha o dia
+              </h3>
               <p data-mes class="text-sm capitalize text-grafite"></p>
             </div>
             <div class="ag-calendario mt-3">
-              <div class="ag-semana" aria-hidden="true"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span></div>
+              <div class="ag-semana" aria-hidden="true">
+                <span>seg</span>
+                <span>ter</span>
+                <span>qua</span>
+                <span>qui</span>
+                <span>sex</span>
+              </div>
               <div data-dias class="ag-semana"></div>
             </div>
             <div data-horas class="ag-horas" aria-live="polite">
@@ -70,12 +108,40 @@ import { linkWhatsApp } from '../config';
             <fieldset class="space-y-2">
               <legend class="mb-3 font-medium">Seus dados</legend>
               <input name="nome" autocomplete="name" required placeholder="Seu nome" class="ag-campo" />
-              <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="WhatsApp com DDD" class="ag-campo" />
-              <input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="E-mail" class="ag-campo" />
-              <input name="tipoNegocio" autocomplete="organization-title" required placeholder="Seu negócio (ex.: manicure, oficina)" class="ag-campo" />
+              <input
+                name="whatsapp"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+                placeholder="WhatsApp com DDD"
+                class="ag-campo"
+              />
+              <input
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                placeholder="E-mail"
+                class="ag-campo"
+              />
+              <input
+                name="tipoNegocio"
+                autocomplete="organization-title"
+                required
+                placeholder="Seu negócio (ex.: manicure, oficina)"
+                class="ag-campo"
+              />
               <label class="flex items-start gap-2 pt-1 text-sm text-grafite">
                 <input name="aceite" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-tinta" />
-                <span>{textoAceite} <a href="/privacidade" class="underline" target="_blank">Política de privacidade</a>.</span>
+                <span>
+                  {textoAceite}{' '}
+                  <a href="/privacidade" class="underline" target="_blank">
+                    Política de privacidade
+                  </a>
+                  .
+                </span>
               </label>
             </fieldset>
           </div>
@@ -84,15 +150,35 @@ import { linkWhatsApp } from '../config';
         <div data-pronto hidden class="ag-entrada space-y-4" aria-live="polite">
           <p class="flex items-center gap-3 text-2xl font-semibold">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lima" aria-hidden="true">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5" /></svg>
+              <svg
+                class="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m4 12.5 5 5L20 6.5" />
+              </svg>
             </span>
             Conversa marcada
           </p>
           <p data-pronto-texto class="text-lg capitalize-first"></p>
           <p class="text-grafite">O Carlos te chama no WhatsApp para confirmar.</p>
           <div class="flex flex-col gap-2 sm:flex-row">
-            <a data-google class="botao-principal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/">Adicionar à minha agenda</a>
-            <a data-ics class="botao-secundario" download="conversa-agiliza.ics" href={linkWhatsApp()}>Baixar para o celular</a>
+            <a
+              data-google
+              class="botao-principal"
+              target="_blank"
+              rel="noopener"
+              href="https://calendar.google.com/calendar/"
+            >
+              Adicionar à minha agenda
+            </a>
+            <a data-ics class="botao-secundario" download="conversa-agiliza.ics" href={linkWhatsApp()}>
+              Baixar para o celular
+            </a>
           </div>
         </div>
       </div>
@@ -102,9 +188,19 @@ import { linkWhatsApp } from '../config';
         <div class="flex items-center justify-between gap-4">
           <p class="min-w-0 text-sm leading-tight">
             <span class="block text-grafite">Seu horário</span>
-            <span data-resumo class="block truncate font-semibold">Escolha acima</span>
+            <span data-resumo class="block truncate font-semibold">
+              Escolha acima
+            </span>
           </p>
-          <button type="submit" form="agenda-form" data-confirmar class="botao-principal shrink-0 disabled:cursor-not-allowed disabled:opacity-50" disabled>Confirmar</button>
+          <button
+            type="submit"
+            form="agenda-form"
+            data-confirmar
+            class="botao-principal shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
+            disabled
+          >
+            Confirmar
+          </button>
         </div>
       </footer>
     </div>
@@ -112,61 +208,279 @@ import { linkWhatsApp } from '../config';
 </agenda-conversa>
 
 <style is:global>
-  agenda-conversa dialog[open] { animation: ag-abrir 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  agenda-conversa dialog[open]::backdrop { animation: ag-fundo 0.28s ease-out; }
-  @keyframes ag-abrir { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
-  @keyframes ag-fundo { from { opacity: 0; } }
+  agenda-conversa dialog[open] {
+    animation: ag-abrir 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  agenda-conversa dialog[open]::backdrop {
+    animation: ag-fundo 0.28s ease-out;
+  }
+  @keyframes ag-abrir {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+  @keyframes ag-fundo {
+    from {
+      opacity: 0;
+    }
+  }
 
-  .ag-esqueleto { border-radius: 1.25rem; background: linear-gradient(90deg, var(--color-nevoa) 25%, #f9f9f5 50%, var(--color-nevoa) 75%); background-size: 200% 100%; animation: ag-brilho 1.2s linear infinite; }
-  @keyframes ag-brilho { to { background-position: -200% 0; } }
+  .ag-esqueleto {
+    border-radius: 1.25rem;
+    background: linear-gradient(90deg, var(--color-nevoa) 25%, #f9f9f5 50%, var(--color-nevoa) 75%);
+    background-size: 200% 100%;
+    animation: ag-brilho 1.2s linear infinite;
+  }
+  @keyframes ag-brilho {
+    to {
+      background-position: -200% 0;
+    }
+  }
 
   /* Sugestão: cartão escuro com o horário em lima, pulsando até alguém escolher. */
-  .ag-sugestao { display: block; width: 100%; text-align: left; border-radius: 1.5rem; padding: 1.25rem 1.35rem; background: var(--color-tinta); color: var(--color-papel); border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; animation: ag-brilho-borda 2.4s ease-in-out infinite; }
-  .ag-sugestao:hover { transform: translateY(-2px); }
-  .ag-sugestao[aria-pressed='true'] { border-color: var(--color-lima); animation: none; }
-  @keyframes ag-brilho-borda { 0%, 100% { box-shadow: 0 0 0 0 rgb(198 241 53 / 0); } 50% { box-shadow: 0 0 0 6px rgb(198 241 53 / 0.28); } }
-  .ag-pulso { position: relative; width: 0.6rem; height: 0.6rem; border-radius: 999px; background: var(--color-lima); }
-  .ag-pulso::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color-lima); animation: ag-onda 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
-  @keyframes ag-onda { 75%, 100% { transform: scale(2.8); opacity: 0; } }
-  .ag-sugestao[aria-pressed='true'] .ag-pulso::after { animation: none; }
-  .ag-sugestao-acao { flex-shrink: 0; border-radius: 999px; background: var(--color-lima); color: var(--color-tinta); padding: 0.55rem 1.1rem; font-weight: 600; font-size: 0.95rem; }
-  .ag-sugestao[aria-pressed='true'] .ag-sugestao-acao { background: var(--color-papel); }
+  .ag-sugestao {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-radius: 1.5rem;
+    padding: 1.25rem 1.35rem;
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    border: 2px solid transparent;
+    transition:
+      transform 0.2s,
+      border-color 0.2s;
+    animation: ag-brilho-borda 2.4s ease-in-out infinite;
+  }
+  .ag-sugestao:hover {
+    transform: translateY(-2px);
+  }
+  .ag-sugestao[aria-pressed='true'] {
+    border-color: var(--color-lima);
+    animation: none;
+  }
+  @keyframes ag-brilho-borda {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(198 241 53 / 0);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgb(198 241 53 / 0.28);
+    }
+  }
+  .ag-pulso {
+    position: relative;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-lima);
+  }
+  .ag-pulso::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--color-lima);
+    animation: ag-onda 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ag-onda {
+    75%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+  .ag-sugestao[aria-pressed='true'] .ag-pulso::after {
+    animation: none;
+  }
+  .ag-sugestao-acao {
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-lima);
+    color: var(--color-tinta);
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .ag-sugestao[aria-pressed='true'] .ag-sugestao-acao {
+    background: var(--color-papel);
+  }
 
   /* Calendário: só dias úteis, cinco colunas. */
-  .ag-calendario { border-radius: 1.25rem; background: #fff; padding: 0.75rem; box-shadow: 0 1px 0 rgb(14 17 22 / 0.06), 0 10px 30px -18px rgb(14 17 22 / 0.35); }
-  .ag-semana { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; }
-  .ag-semana > span { padding-bottom: 0.4rem; text-align: center; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-grafite); }
-  .ag-dia { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 3.4rem; padding-bottom: 0.45rem; border-radius: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color 0.15s, color 0.15s, transform 0.15s; }
-  .ag-dia small { font-size: 0.62rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; color: var(--color-grafite); }
-  .ag-dia:disabled { color: rgb(14 17 22 / 0.22); cursor: default; }
-  .ag-dia:disabled small { color: inherit; }
-  .ag-dia:not(:disabled) { background: color-mix(in srgb, var(--color-lima) 14%, #fff); }
-  .ag-dia:not(:disabled)::after { content: ''; position: absolute; bottom: 0.45rem; width: 0.3rem; height: 0.3rem; border-radius: 999px; background: var(--color-lima-escura); }
-  .ag-dia:not(:disabled):hover { background: color-mix(in srgb, var(--color-lima) 45%, #fff); transform: translateY(-1px); }
-  .ag-dia[data-hoje]:not([aria-pressed='true']) { box-shadow: inset 0 0 0 1.5px rgb(14 17 22 / 0.25); }
-  .ag-dia[aria-pressed='true'] { background: var(--color-tinta); color: var(--color-lima); }
-  .ag-dia[aria-pressed='true'] small { color: var(--color-nevoa-escura); }
-  .ag-dia[aria-pressed='true']::after { background: var(--color-lima); }
+  .ag-calendario {
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 0.75rem;
+    box-shadow:
+      0 1px 0 rgb(14 17 22 / 0.06),
+      0 10px 30px -18px rgb(14 17 22 / 0.35);
+  }
+  .ag-semana {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+  }
+  .ag-semana > span {
+    padding-bottom: 0.4rem;
+    text-align: center;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-grafite);
+  }
+  .ag-dia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 3.4rem;
+    padding-bottom: 0.45rem;
+    border-radius: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      transform 0.15s;
+  }
+  .ag-dia small {
+    font-size: 0.62rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--color-grafite);
+  }
+  .ag-dia:disabled {
+    color: rgb(14 17 22 / 0.22);
+    cursor: default;
+  }
+  .ag-dia:disabled small {
+    color: inherit;
+  }
+  .ag-dia:not(:disabled) {
+    background: color-mix(in srgb, var(--color-lima) 14%, #fff);
+  }
+  .ag-dia:not(:disabled)::after {
+    content: '';
+    position: absolute;
+    bottom: 0.45rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 999px;
+    background: var(--color-lima-escura);
+  }
+  .ag-dia:not(:disabled):hover {
+    background: color-mix(in srgb, var(--color-lima) 45%, #fff);
+    transform: translateY(-1px);
+  }
+  .ag-dia[data-hoje]:not([aria-pressed='true']) {
+    box-shadow: inset 0 0 0 1.5px rgb(14 17 22 / 0.25);
+  }
+  .ag-dia[aria-pressed='true'] {
+    background: var(--color-tinta);
+    color: var(--color-lima);
+  }
+  .ag-dia[aria-pressed='true'] small {
+    color: var(--color-nevoa-escura);
+  }
+  .ag-dia[aria-pressed='true']::after {
+    background: var(--color-lima);
+  }
 
-  .ag-horas { margin-top: 1rem; min-height: 2.5rem; }
-  .ag-horas h4 { margin: 0.9rem 0 0.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-grafite); }
-  .ag-horas h4:first-of-type { margin-top: 0; }
-  .ag-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
-  .ag-hora { border-radius: 0.8rem; padding: 0.6rem 0; background: #fff; border: 1.5px solid rgb(14 17 22 / 0.12); font-weight: 600; font-variant-numeric: tabular-nums; transition: border-color 0.15s, background-color 0.15s, transform 0.15s; }
-  .ag-hora:hover { border-color: var(--color-tinta); transform: translateY(-1px); }
-  .ag-hora[aria-pressed='true'] { background: var(--color-lima); border-color: var(--color-tinta); }
+  .ag-horas {
+    margin-top: 1rem;
+    min-height: 2.5rem;
+  }
+  .ag-horas h4 {
+    margin: 0.9rem 0 0.5rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-grafite);
+  }
+  .ag-horas h4:first-of-type {
+    margin-top: 0;
+  }
+  .ag-grade {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .ag-hora {
+    border-radius: 0.8rem;
+    padding: 0.6rem 0;
+    background: #fff;
+    border: 1.5px solid rgb(14 17 22 / 0.12);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      transform 0.15s;
+  }
+  .ag-hora:hover {
+    border-color: var(--color-tinta);
+    transform: translateY(-1px);
+  }
+  .ag-hora[aria-pressed='true'] {
+    background: var(--color-lima);
+    border-color: var(--color-tinta);
+  }
 
-  .ag-formato { display: flex; align-items: center; gap: 0.6rem; border: 1.5px solid rgb(14 17 22 / 0.12); border-radius: 0.9rem; padding: 0.7rem 0.85rem; background: #fff; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
-  .ag-formato:has(input:checked) { border-color: var(--color-tinta); background: color-mix(in srgb, var(--color-lima) 30%, #fff); }
-  .ag-campo { width: 100%; border: 1.5px solid rgb(14 17 22 / 0.12); border-radius: 0.9rem; padding: 0.7rem 0.9rem; background: #fff; transition: border-color 0.15s; }
-  .ag-campo:focus { border-color: var(--color-tinta); }
+  .ag-formato {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1.5px solid rgb(14 17 22 / 0.12);
+    border-radius: 0.9rem;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  .ag-formato:has(input:checked) {
+    border-color: var(--color-tinta);
+    background: color-mix(in srgb, var(--color-lima) 30%, #fff);
+  }
+  .ag-campo {
+    width: 100%;
+    border: 1.5px solid rgb(14 17 22 / 0.12);
+    border-radius: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .ag-campo:focus {
+    border-color: var(--color-tinta);
+  }
 
-  .ag-entrada { animation: ag-entrar 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  @keyframes ag-entrar { from { opacity: 0; transform: translateY(8px); } }
-  .capitalize-first::first-letter { text-transform: uppercase; }
+  .ag-entrada {
+    animation: ag-entrar 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes ag-entrar {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .capitalize-first::first-letter {
+    text-transform: uppercase;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    agenda-conversa *, agenda-conversa *::before, agenda-conversa *::after, agenda-conversa dialog[open], agenda-conversa dialog::backdrop { animation: none !important; transition: none !important; }
+    agenda-conversa *,
+    agenda-conversa *::before,
+    agenda-conversa *::after,
+    agenda-conversa dialog[open],
+    agenda-conversa dialog::backdrop {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
 
@@ -176,10 +490,24 @@ import { linkWhatsApp } from '../config';
 
   const DIA_MS = 86_400_000;
   const FUSO_MS = -3 * 3_600_000; // Brasília, sem horário de verão
-  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const MESES = [
+    'janeiro',
+    'fevereiro',
+    'março',
+    'abril',
+    'maio',
+    'junho',
+    'julho',
+    'agosto',
+    'setembro',
+    'outubro',
+    'novembro',
+    'dezembro',
+  ];
 
   const $ = <T extends Element>(raiz: ParentNode, s: string) => raiz.querySelector<T>(s)!;
-  const botao = (classe: string) => Object.assign(document.createElement('button'), { type: 'button', className: classe });
+  const botao = (classe: string) =>
+    Object.assign(document.createElement('button'), { type: 'button', className: classe });
   const movimento = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   /** "AAAA-MM-DD" em UTC ao meio-dia: soma de dias e dia da semana sem tropeçar em fuso. */
   const meioDia = (data: string) => Date.parse(`${data}T12:00:00Z`);
@@ -208,7 +536,11 @@ import { linkWhatsApp } from '../config';
         const gatilho = (e.target as Element).closest<HTMLElement>('[data-abrir-agenda]');
         if (!gatilho) return;
         e.preventDefault();
-        this.abrir(gatilho.dataset.plano ?? '', (gatilho as HTMLAnchorElement).href, gatilho.dataset.inicio ?? '');
+        this.abrir(
+          gatilho.dataset.plano ?? '',
+          (gatilho as HTMLAnchorElement).href,
+          gatilho.dataset.inicio ?? '',
+        );
       });
       $(this, '[data-fechar]').addEventListener('click', () => this.dialogo.close());
       this.dialogo.addEventListener('click', (e) => e.target === this.dialogo && this.dialogo.close());
@@ -225,15 +557,30 @@ import { linkWhatsApp } from '../config';
       // Link direto para mandar a lead: agilizalabs.com.br/#agendar já abre a agenda.
       const pelaUrl = () => location.hash === '#agendar' && !this.dialogo.open && this.abrir('', '');
       addEventListener('hashchange', pelaUrl);
-      this.dialogo.addEventListener('close', () => location.hash === '#agendar' && history.replaceState(null, '', location.pathname + location.search));
+      this.dialogo.addEventListener(
+        'close',
+        () =>
+          location.hash === '#agendar' && history.replaceState(null, '', location.pathname + location.search),
+      );
       pelaUrl();
     }
 
     private async abrir(plano: string, linkReserva: string, inicioDesejado = '') {
       this.plano = plano;
-      $(this, '[data-plano]').textContent = plano ? `Seu plano: ${plano}` : '30 minutos para entender onde a sua empresa trava.';
-      $<HTMLAnchorElement>(this, '[data-whatsapp]').href = linkReserva?.startsWith('https://wa.me') ? linkReserva : `https://wa.me/5547984182023`;
-      for (const s of ['[data-form]', '[data-falhou]', '[data-pronto]', '[data-rodape]', '[data-etapa-dados]']) $(this, s).setAttribute('hidden', '');
+      $(this, '[data-plano]').textContent = plano
+        ? `Seu plano: ${plano}`
+        : '30 minutos para entender onde a sua empresa trava.';
+      $<HTMLAnchorElement>(this, '[data-whatsapp]').href = linkReserva?.startsWith('https://wa.me')
+        ? linkReserva
+        : `https://wa.me/5547984182023`;
+      for (const s of [
+        '[data-form]',
+        '[data-falhou]',
+        '[data-pronto]',
+        '[data-rodape]',
+        '[data-etapa-dados]',
+      ])
+        $(this, s).setAttribute('hidden', '');
       $(this, '[data-carregando]').removeAttribute('hidden');
       this.dialogo.showModal();
       await this.carregar('', inicioDesejado);
@@ -263,8 +610,9 @@ import { linkWhatsApp } from '../config';
         }
       } catch (erro) {
         $(this, '[data-carregando]').setAttribute('hidden', '');
-        $(this, '[data-falhou-texto]').textContent =
-          String(erro).includes('sem horários') ? 'A agenda está cheia nas próximas duas semanas. Combine um horário direto com o Carlos:' : 'A agenda on-line não abriu agora. Combine o horário direto com o Carlos:';
+        $(this, '[data-falhou-texto]').textContent = String(erro).includes('sem horários')
+          ? 'A agenda está cheia nas próximas duas semanas. Combine um horário direto com o Carlos:'
+          : 'A agenda on-line não abriu agora. Combine o horário direto com o Carlos:';
         $(this, '[data-falhou]').removeAttribute('hidden');
       }
     }
@@ -277,7 +625,12 @@ import { linkWhatsApp } from '../config';
       $(this, '[data-sugestao-hora]').textContent = hora;
       this.sugestao.setAttribute('aria-label', `Escolher o horário mais próximo: ${proximo.rotulo}`);
       this.montarCalendario();
-      $(this, '[data-horas]').replaceChildren(Object.assign(document.createElement('p'), { className: 'text-sm text-grafite', textContent: 'Os dias com ponto verde têm horário livre. Toque em um.' }));
+      $(this, '[data-horas]').replaceChildren(
+        Object.assign(document.createElement('p'), {
+          className: 'text-sm text-grafite',
+          textContent: 'Os dias com ponto verde têm horário livre. Toque em um.',
+        }),
+      );
       this.marcar();
 
       const caixa = $(this, '[data-formatos]');
@@ -298,7 +651,8 @@ import { linkWhatsApp } from '../config';
     private montarCalendario() {
       const hoje = comoData(Date.now() + FUSO_MS);
       const datas = [...this.dias.keys()];
-      const semanaDe = (data: string) => meioDia(data) - ((new Date(meioDia(data)).getUTCDay() + 6) % 7) * DIA_MS;
+      const semanaDe = (data: string) =>
+        meioDia(data) - ((new Date(meioDia(data)).getUTCDay() + 6) % 7) * DIA_MS;
       const inicio = semanaDe(hoje);
       const fim = semanaDe(datas[datas.length - 1]) + 4 * DIA_MS;
 
@@ -334,7 +688,9 @@ import { linkWhatsApp } from '../config';
     private abrirDia(data: string, rolar: boolean) {
       const dia = this.dias.get(data);
       if (!dia) return;
-      this.querySelectorAll<HTMLButtonElement>('.ag-dia[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.data === data)));
+      this.querySelectorAll<HTMLButtonElement>('.ag-dia[aria-pressed]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.data === data)),
+      );
       const painel = $(this, '[data-horas]');
       const grupos = [
         ['Manhã', dia.horarios.filter((h) => h.hora < '12:00')],
@@ -368,20 +724,24 @@ import { linkWhatsApp } from '../config';
     private escolher(h: Horario) {
       this.escolhido = h;
       this.marcar();
-      const dados = $(this, '[data-etapa-dados]');
+      const dados = $<HTMLElement>(this, '[data-etapa-dados]');
       const primeiraVez = dados.hidden;
       dados.removeAttribute('hidden');
       $(this, '[data-erro]').textContent = '';
       // Leva a pessoa para o próximo passo só na primeira escolha; depois ela já sabe onde está.
-      if (primeiraVez) requestAnimationFrame(() => dados.scrollIntoView({ behavior: movimento(), block: 'start' }));
+      if (primeiraVez)
+        requestAnimationFrame(() => dados.scrollIntoView({ behavior: movimento(), block: 'start' }));
     }
 
     /** Sincroniza o estado escolhido na sugestão, nos horários e no rodapé. */
     private marcar() {
       const inicio = this.escolhido?.inicio;
       this.sugestao.setAttribute('aria-pressed', String(!!inicio && inicio === this.proximo?.inicio));
-      $(this, '[data-sugestao-acao]').textContent = inicio && inicio === this.proximo?.inicio ? 'Escolhido ✓' : 'Quero esse';
-      this.querySelectorAll<HTMLElement>('.ag-hora').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inicio === inicio)));
+      $(this, '[data-sugestao-acao]').textContent =
+        inicio && inicio === this.proximo?.inicio ? 'Escolhido ✓' : 'Quero esse';
+      this.querySelectorAll<HTMLElement>('.ag-hora').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.inicio === inicio)),
+      );
       $(this, '[data-resumo]').textContent = this.escolhido?.rotulo ?? 'Escolha acima';
       this.confirmar.disabled = !this.escolhido;
     }
@@ -396,7 +756,13 @@ import { linkWhatsApp } from '../config';
       const resposta = await fetch('/api/agenda/agendar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...dados, aceite: dados.aceite === 'on', inicio: this.escolhido.inicio, plano: this.plano, conversaId: conversaDoChat() }),
+        body: JSON.stringify({
+          ...dados,
+          aceite: dados.aceite === 'on',
+          inicio: this.escolhido.inicio,
+          plano: this.plano,
+          conversaId: conversaDoChat(),
+        }),
       }).catch(() => null);
       const corpo = resposta ? await resposta.json().catch(() => ({})) : {};
       this.confirmar.textContent = 'Confirmar';
@@ -420,12 +786,21 @@ import { linkWhatsApp } from '../config';
       $<HTMLAnchorElement>(this, '[data-google]').href =
         `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${compacto(r.inicio)}/${compacto(r.fim)}&details=${encodeURIComponent(detalhes)}`;
       const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agiliza Labs//Agenda//PT', 'BEGIN:VEVENT',
-        `UID:${crypto.randomUUID()}@agilizalabs.com.br`, `DTSTAMP:${compacto(new Date().toISOString())}`,
-        `DTSTART:${compacto(r.inicio)}`, `DTEND:${compacto(r.fim)}`, `SUMMARY:${titulo}`, `DESCRIPTION:${detalhes}`,
-        'END:VEVENT', 'END:VCALENDAR',
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Agiliza Labs//Agenda//PT',
+        'BEGIN:VEVENT',
+        `UID:${crypto.randomUUID()}@agilizalabs.com.br`,
+        `DTSTAMP:${compacto(new Date().toISOString())}`,
+        `DTSTART:${compacto(r.inicio)}`,
+        `DTEND:${compacto(r.fim)}`,
+        `SUMMARY:${titulo}`,
+        `DESCRIPTION:${detalhes}`,
+        'END:VEVENT',
+        'END:VCALENDAR',
       ].join('\r\n');
-      $<HTMLAnchorElement>(this, '[data-ics]').href = `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
+      $<HTMLAnchorElement>(this, '[data-ics]').href =
+        `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
       $(this, '[data-pronto-texto]').textContent = `${r.quando}. ${r.formato}.`;
       this.form.setAttribute('hidden', '');
       $(this, '[data-rodape]').setAttribute('hidden', '');

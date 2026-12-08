@@ -10,11 +10,17 @@ const { titulo, hora, descricao, itens } = Astro.props;
 ---
 
 <div class="painel" role="img" aria-label={descricao}>
-  <div class="painel__topo"><b>{titulo}</b><span>{hora}</span></div>
+  <div class="painel__topo">
+    <b>{titulo}</b>
+    <span>{hora}</span>
+  </div>
   <ul>
     {itens.map((i) => (
       <li>
-        <span><small>{i.sub}</small>{i.titulo}</span>
+        <span>
+          <small>{i.sub}</small>
+          {i.titulo}
+        </span>
         <em class:list={[i.ok && 'ok']}>{i.estado}</em>
       </li>
     ))}

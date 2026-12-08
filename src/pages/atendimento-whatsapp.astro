@@ -6,11 +6,21 @@ import ChatAgiliza from '../components/ChatAgiliza.astro';
 import { frentePorId } from '../data/frentes';
 ---
 
-<PaginaFrente frente={frentePorId('whatsapp')} descricaoHero="Conversa no WhatsApp em que o atendente com IA marca um horário às 22h47">
+<PaginaFrente
+  frente={frentePorId('whatsapp')}
+  descricaoHero="Conversa no WhatsApp em que o atendente com IA marca um horário às 22h47"
+>
   <ConversaZap slot="hero" grande />
   <div slot="hero-legenda" class="frente-hero__rodape">
-    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">API oficial</span><span>Meta</span></span>
+    <span class="frente-hero__rodape-meta t-mono">
+      <span class="ly-live">API oficial</span>
+      <span>Meta</span>
+    </span>
     <span class="frente-hero__rodape-titulo">Marcou às 22h47, fora do expediente</span>
   </div>
-  <div slot="entrega" class="span-6 start-7 palco--chat-void ui"><div class="chat-moldura"><ChatAgiliza embutido /></div></div>
+  <div slot="entrega" class="span-6 start-7 palco--chat-void ui">
+    <div class="chat-moldura">
+      <ChatAgiliza embutido />
+    </div>
+  </div>
 </PaginaFrente>

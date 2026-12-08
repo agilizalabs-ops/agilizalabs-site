@@ -29,7 +29,10 @@ export const GET: APIRoute = () => {
     '',
     '## Projetos',
     '',
-    ...projetos.map((p) => `- ${p.nome} (${p.tipo}${p.status === 'em desenvolvimento' ? ', em produção' : ''}): ${p.resumo}`),
+    ...projetos.map(
+      (p) =>
+        `- ${p.nome} (${p.tipo}${p.status === 'em desenvolvimento' ? ', em produção' : ''}): ${p.resumo}`,
+    ),
     '',
     '## Perguntas frequentes',
     '',

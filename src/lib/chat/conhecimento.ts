@@ -7,7 +7,17 @@ import { oferta, brl, respostaPreco } from '../../data/oferta';
 import { seo, duvidas, duvidasHome, depoimentos } from '../../data/conteudo';
 import { agenda } from '../../data/agenda';
 
-export const MOTIVOS = ['preco', 'qual_tier', 'prazo', 'pagamento', 'seo', 'agenda_pix', 'ia', 'portfolio', 'outro'] as const;
+export const MOTIVOS = [
+  'preco',
+  'qual_tier',
+  'prazo',
+  'pagamento',
+  'seo',
+  'agenda_pix',
+  'ia',
+  'portfolio',
+  'outro',
+] as const;
 
 /** Ids que a IA pode sugerir: uma das 4 frentes ou nenhuma. */
 export const FRENTES_SUGERIDAS = ['sites', 'sistemas', 'whatsapp', 'google-meta', 'nenhum'] as const;
@@ -69,7 +79,9 @@ A posição no Google ninguém controla: não prometa primeiro lugar.
 - Robô de notícias com IA do Jornal Liberdade: busca notícias oficiais da região, escreve a matéria e manda para a redação aprovar.
 
 ## Dúvidas frequentes
-${todasAsDuvidas().map((d) => `P: ${d.p}\nR: ${d.r}`).join('\n\n')}
+${todasAsDuvidas()
+  .map((d) => `P: ${d.p}\nR: ${d.r}`)
+  .join('\n\n')}
 
 ## Depoimentos
 ${provas}

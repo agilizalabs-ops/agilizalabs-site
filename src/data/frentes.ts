@@ -18,7 +18,8 @@ export const frentes: Frente[] = [
     nomeCurto: 'Sites',
     href: '/sites',
     linhaMenu: 'Rápidos e achados no Google',
-    resumo: 'Sites sob medida, rápidos no celular, com SEO local e dados estruturados que o Google e as buscas com IA leem.',
+    resumo:
+      'Sites sob medida, rápidos no celular, com SEO local e dados estruturados que o Google e as buscas com IA leem.',
   },
   {
     id: 'sistemas',
@@ -26,7 +27,8 @@ export const frentes: Frente[] = [
     nomeCurto: 'Sistemas',
     href: '/sistemas',
     linhaMenu: 'Painéis, apps e robôs com IA',
-    resumo: 'Sistemas web, apps e automações com IA feitos sob medida para tirar trabalho repetido da rotina da empresa.',
+    resumo:
+      'Sistemas web, apps e automações com IA feitos sob medida para tirar trabalho repetido da rotina da empresa.',
   },
   {
     id: 'whatsapp',
@@ -34,7 +36,8 @@ export const frentes: Frente[] = [
     nomeCurto: 'WhatsApp com IA',
     href: '/atendimento-whatsapp',
     linhaMenu: 'API oficial da Meta',
-    resumo: 'Atendente com IA no WhatsApp pela API oficial da Meta: responde, agenda e passa a conversa para uma pessoa quando precisa.',
+    resumo:
+      'Atendente com IA no WhatsApp pela API oficial da Meta: responde, agenda e passa a conversa para uma pessoa quando precisa.',
   },
   {
     id: 'google-meta',
@@ -42,7 +45,8 @@ export const frentes: Frente[] = [
     nomeCurto: 'Google e Meta',
     href: '/google-e-meta',
     linhaMenu: 'Perfil, anúncios e medição',
-    resumo: 'Google Perfil da Empresa, anúncios no Google, Instagram e Facebook, e a conversa medida do clique até o WhatsApp.',
+    resumo:
+      'Google Perfil da Empresa, anúncios no Google, Instagram e Facebook, e a conversa medida do clique até o WhatsApp.',
   },
 ];
 

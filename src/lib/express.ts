@@ -39,7 +39,11 @@ export const valorDoPedido = (maps: boolean) => (express.setup + (maps ? express
 export function inicioDaSemana(agora = new Date()) {
   const brasilia = new Date(agora.getTime() - 3 * 3600_000);
   const diasDesdeSegunda = (brasilia.getUTCDay() + 6) % 7;
-  const segunda = Date.UTC(brasilia.getUTCFullYear(), brasilia.getUTCMonth(), brasilia.getUTCDate() - diasDesdeSegunda);
+  const segunda = Date.UTC(
+    brasilia.getUTCFullYear(),
+    brasilia.getUTCMonth(),
+    brasilia.getUTCDate() - diasDesdeSegunda,
+  );
   return new Date(segunda + 3 * 3600_000).toISOString();
 }
 
@@ -53,15 +57,20 @@ export async function vagasRestantes(db: D1Database, agora = new Date()) {
 }
 
 /** Código secreto do link de envio (/express/enviar/<codigo>): 128 bits aleatórios, ninguém adivinha. */
-const novoCodigo = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+const novoCodigo = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 // O link de envio dá acesso a CPF e endereço do cliente. Ele só é mostrado ao navegador que fez a compra:
 // o checkout grava o código num cookie HttpOnly, e status e retorno só entregam o link se o cookie bater.
 // Em outro navegador, o link chega pelo Carlos (vai no e-mail de aviso).
 const COOKIE = 'express_pedido';
-export const cookieDoPedido = (codigo: string) => `${COOKIE}=${codigo}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`;
+export const cookieDoPedido = (codigo: string) =>
+  `${COOKIE}=${codigo}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax`;
 export function mesmoNavegador(request: Request, pedido: { codigo: string | null }) {
-  const valor = (request.headers.get('Cookie') ?? '').split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
+  const valor = (request.headers.get('Cookie') ?? '')
+    .split(/;\s*/)
+    .find((c) => c.startsWith(`${COOKIE}=`))
+    ?.slice(COOKIE.length + 1);
   return Boolean(pedido.codigo && valor && valor === pedido.codigo);
 }
 
@@ -70,20 +79,41 @@ export const linkEnvio = (codigo: string) => `/express/enviar/${codigo}`;
 
 export async function criarPedido(db: D1Database, p: NovoPedidoExpress): Promise<PedidoExpress> {
   // id com o UUID inteiro (122 bits): ele aparece em URLs de retorno e não pode ser adivinhável.
-  const pedido = { ...p, id: `express-${crypto.randomUUID()}`, valorCentavos: valorDoPedido(p.maps), codigo: novoCodigo() };
+  const pedido = {
+    ...p,
+    id: `express-${crypto.randomUUID()}`,
+    valorCentavos: valorDoPedido(p.maps),
+    codigo: novoCodigo(),
+  };
   await db
     .prepare(
       `INSERT INTO express_pedidos (id, criado_em, negocio, cidade, whatsapp, email, maps, valor_centavos, ip, aceite_texto, codigo, origem, campanha)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .bind(pedido.id, new Date().toISOString(), p.negocio, p.cidade, p.whatsapp, p.email, p.maps ? 1 : 0, pedido.valorCentavos, p.ip, textoAceiteExpress, pedido.codigo, p.origem, p.campanha)
+    .bind(
+      pedido.id,
+      new Date().toISOString(),
+      p.negocio,
+      p.cidade,
+      p.whatsapp,
+      p.email,
+      p.maps ? 1 : 0,
+      pedido.valorCentavos,
+      p.ip,
+      textoAceiteExpress,
+      pedido.codigo,
+      p.origem,
+      p.campanha,
+    )
     .run();
   return pedido;
 }
 
 export async function lerPedido(db: D1Database, id: string) {
   return db
-    .prepare('SELECT id, negocio, cidade, whatsapp, email, maps, valor_centavos AS valorCentavos, pago_em AS pagoEm, codigo FROM express_pedidos WHERE id = ?')
+    .prepare(
+      'SELECT id, negocio, cidade, whatsapp, email, maps, valor_centavos AS valorCentavos, pago_em AS pagoEm, codigo FROM express_pedidos WHERE id = ?',
+    )
     .bind(id)
     .first<PedidoSalvo>();
 }
@@ -103,23 +133,33 @@ export interface PedidoSalvo {
 export async function lerPedidoPorCodigo(db: D1Database, codigo: string) {
   if (!/^[0-9a-f]{32}$/.test(codigo)) return null;
   return db
-    .prepare('SELECT id, negocio, cidade, whatsapp, email, maps, valor_centavos AS valorCentavos, pago_em AS pagoEm, codigo FROM express_pedidos WHERE codigo = ?')
+    .prepare(
+      'SELECT id, negocio, cidade, whatsapp, email, maps, valor_centavos AS valorCentavos, pago_em AS pagoEm, codigo FROM express_pedidos WHERE codigo = ?',
+    )
     .bind(codigo)
     .first<PedidoSalvo>();
 }
-
 
 /**
  * Confirma o pagamento na InfinitePay e marca o pedido como pago. Usado pela página de retorno e pelo webhook,
  * que não tem assinatura: só a consulta no servidor da InfinitePay vale como prova. O aviso ao Carlos sai uma vez só.
  */
-export async function confirmarPagamento(env: Env, id: string, transacao: string | null, slug: string | null) {
+export async function confirmarPagamento(
+  env: Env,
+  id: string,
+  transacao: string | null,
+  slug: string | null,
+) {
   const pedido = id.startsWith('express-') ? await lerPedido(env.DB, id) : null;
   if (!pedido) return { pedido: null, pago: false };
   if (pedido.pagoEm) return { pedido, pago: true };
   if (!transacao || !slug) return { pedido, pago: false };
 
-  const pagamento = await new InfinitePay(env.INFINITEPAY_HANDLE).consultarPagamento({ pedido: id, transacao, slug });
+  const pagamento = await new InfinitePay(env.INFINITEPAY_HANDLE).consultarPagamento({
+    pedido: id,
+    transacao,
+    slug,
+  });
   const pago = pagamento.pago && pagamento.valorCentavos >= pedido.valorCentavos;
   if (pago && (await marcarPago(env.DB, id, transacao))) {
     try {

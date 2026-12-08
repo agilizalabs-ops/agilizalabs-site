@@ -9,7 +9,9 @@ const { token, rotulo } = Astro.props;
 ---
 
 <botao-pagar data-token={token}>
-  <button type="button" class="botao-principal w-full text-lg disabled:cursor-wait disabled:opacity-60">{rotulo}</button>
+  <button type="button" class="botao-principal w-full text-lg disabled:cursor-wait disabled:opacity-60">
+    {rotulo}
+  </button>
   <p class="mt-3 min-h-6 text-center text-sm text-grafite" role="status" aria-live="polite"></p>
 </botao-pagar>
 
@@ -54,7 +56,9 @@ const { token, rotulo } = Astro.props;
         this.vigiar(janela);
       } catch (erro) {
         janela?.close();
-        this.liberar(erro instanceof Error && erro.message ? erro.message : 'Algo deu errado. Tente de novo.');
+        this.liberar(
+          erro instanceof Error && erro.message ? erro.message : 'Algo deu errado. Tente de novo.',
+        );
       }
     }
 
@@ -62,7 +66,10 @@ const { token, rotulo } = Astro.props;
       const intervalo = setInterval(() => {
         if (!janela.closed) return;
         clearInterval(intervalo);
-        if (this.botao.textContent === 'Pagamento aberto') this.liberar('A janela foi fechada antes da confirmação. Pagou? Aguarde nosso aviso; senão, tente de novo.');
+        if (this.botao.textContent === 'Pagamento aberto')
+          this.liberar(
+            'A janela foi fechada antes da confirmação. Pagou? Aguarde nosso aviso; senão, tente de novo.',
+          );
       }, 800);
     }
 

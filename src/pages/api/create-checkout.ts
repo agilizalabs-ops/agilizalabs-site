@@ -21,6 +21,9 @@ export const POST: APIRoute = async ({ request }) => {
     return Response.json({ url });
   } catch (erro) {
     console.error(erro);
-    return Response.json({ erro: 'Não conseguimos abrir o pagamento agora. Tente de novo em instantes.' }, { status: 502 });
+    return Response.json(
+      { erro: 'Não conseguimos abrir o pagamento agora. Tente de novo em instantes.' },
+      { status: 502 },
+    );
   }
 };

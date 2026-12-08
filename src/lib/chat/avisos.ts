@@ -6,7 +6,8 @@ import type { NovoContato, resumoDaSemana } from './banco';
 function base64Utf8(texto: string) {
   const bytes = new TextEncoder().encode(texto);
   let binario = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) binario += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  for (let i = 0; i < bytes.length; i += 0x8000)
+    binario += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(binario);
 }
 
@@ -46,7 +47,18 @@ export function avisarContato(env: Env, c: NovoContato) {
   );
 }
 
-export function avisarAgendamento(env: Env, a: { quando: string; formato: string; plano: string; nome: string; whatsapp: string; email: string; tipoNegocio: string }) {
+export function avisarAgendamento(
+  env: Env,
+  a: {
+    quando: string;
+    formato: string;
+    plano: string;
+    nome: string;
+    whatsapp: string;
+    email: string;
+    tipoNegocio: string;
+  },
+) {
   const whatsapp = a.whatsapp.replace(/\D/g, '');
   return enviar(
     env,
@@ -89,7 +101,10 @@ export function enviarResumo(env: Env, r: Awaited<ReturnType<typeof resumoDaSema
 
   const perguntas = r.naoSoube
     .map((linha) => {
-      const msgs = JSON.parse(String((linha as { mensagens: string }).mensagens)) as { role: string; content: string }[];
+      const msgs = JSON.parse(String((linha as { mensagens: string }).mensagens)) as {
+        role: string;
+        content: string;
+      }[];
       return msgs.filter((m) => m.role === 'user').pop()?.content;
     })
     .filter(Boolean)
@@ -115,7 +130,9 @@ export function enviarResumo(env: Env, r: Awaited<ReturnType<typeof resumoDaSema
       '',
       'Motivos mais comuns:',
       ...(r.motivos.length
-        ? (r.motivos as { motivo: string; n: number }[]).map((m) => `- ${MOTIVO_LEGIVEL[m.motivo] ?? m.motivo}: ${m.n}`)
+        ? (r.motivos as { motivo: string; n: number }[]).map(
+            (m) => `- ${MOTIVO_LEGIVEL[m.motivo] ?? m.motivo}: ${m.n}`,
+          )
         : ['- nenhum']),
       '',
       'Perguntas que a IA não soube responder (melhore o catálogo ou o site):',
@@ -127,7 +144,19 @@ export function enviarResumo(env: Env, r: Awaited<ReturnType<typeof resumoDaSema
   );
 }
 
-export function avisarExpress(env: Env, p: { id: string; negocio: string; cidade: string; whatsapp: string; email: string; maps: number; valorCentavos: number; codigo?: string | null }) {
+export function avisarExpress(
+  env: Env,
+  p: {
+    id: string;
+    negocio: string;
+    cidade: string;
+    whatsapp: string;
+    email: string;
+    maps: number;
+    valorCentavos: number;
+    codigo?: string | null;
+  },
+) {
   return enviar(
     env,
     `Express pago: ${p.negocio} (${p.cidade})${p.maps ? ' + Google Maps' : ''}`,
@@ -141,13 +170,19 @@ export function avisarExpress(env: Env, p: { id: string; negocio: string; cidade
       `Google Maps: ${p.maps ? 'sim' : 'não'}`,
       '',
       'O cliente já caiu na área de envio para mandar fotos, serviços, preços, horário e o domínio.',
-      p.codigo ? `Link da área (se ele pedir de novo): https://agilizalabs.com.br/express/enviar/${p.codigo}` : '',
+      p.codigo
+        ? `Link da área (se ele pedir de novo): https://agilizalabs.com.br/express/enviar/${p.codigo}`
+        : '',
       'Você recebe outro e-mail quando ele terminar. O prazo de 48 horas úteis conta a partir daí.',
     ].join('\n'),
   );
 }
 
-export function avisarEnvioExpress(env: Env, p: { id: string; negocio: string; cidade: string; whatsapp: string }, d: { ramo: string; servicos: { nome: string }[]; fotos: string[]; dominios: string[] }) {
+export function avisarEnvioExpress(
+  env: Env,
+  p: { id: string; negocio: string; cidade: string; whatsapp: string },
+  d: { ramo: string; servicos: { nome: string }[]; fotos: string[]; dominios: string[] },
+) {
   return enviar(
     env,
     `Express pronto para montar: ${p.negocio} (${p.cidade})`,
@@ -155,7 +190,10 @@ export function avisarEnvioExpress(env: Env, p: { id: string; negocio: string; c
       `Pedido: ${p.id}`,
       `Ramo: ${d.ramo}`,
       `Serviços: ${d.servicos.filter((s) => s.nome).length} · Fotos: ${d.fotos.length}`,
-      `Domínio pedido: ${d.dominios.filter(Boolean).map((x) => `${x}.com.br`).join(' ou ')}`,
+      `Domínio pedido: ${d.dominios
+        .filter(Boolean)
+        .map((x) => `${x}.com.br`)
+        .join(' ou ')}`,
       `WhatsApp: https://wa.me/55${p.whatsapp}`,
       '',
       `O cliente terminou o envio. No vault, rode: /criar-sites-97 ${p.id}`,

@@ -15,7 +15,8 @@ export function iniciarCursor(): void {
   const cursor = document.createElement('div');
   cursor.className = 'cursor';
   cursor.setAttribute('aria-hidden', 'true');
-  cursor.innerHTML = '<span class="cursor__anel"></span><span class="cursor__cantos"><i></i><i></i><i></i><i></i></span><span class="cursor__rotulo"></span>';
+  cursor.innerHTML =
+    '<span class="cursor__anel"></span><span class="cursor__cantos"><i></i><i></i><i></i><i></i></span><span class="cursor__rotulo"></span>';
   document.body.append(cursor);
   const rotulo = cursor.querySelector('.cursor__rotulo') as HTMLElement;
 
@@ -78,8 +79,14 @@ export function iniciarCursor(): void {
     const antes = moldura;
     moldura = el?.closest<HTMLElement>('[data-moldura]') ?? null;
     cursor.classList.toggle('is-moldura', Boolean(moldura));
-    if (moldura && !antes) { caixa.w = 36; caixa.h = 36; }
-    if (moldura && !rodando) { rodando = true; requestAnimationFrame(quadro); }
+    if (moldura && !antes) {
+      caixa.w = 36;
+      caixa.h = 36;
+    }
+    if (moldura && !rodando) {
+      rodando = true;
+      requestAnimationFrame(quadro);
+    }
     const texto = link?.getAttribute('data-cursor') ?? '';
     cursor.classList.toggle('is-link', Boolean(link));
     cursor.classList.toggle('is-rotulo', texto !== '');

@@ -1,0 +1,12 @@
+dist/
+.astro/
+.wrangler/
+.taste-skill/
+.claude/
+node_modules/
+package-lock.json
+worker-configuration.d.ts
+# Kit da taste-skill copiado de fora; o build minifica.
+public/assets/
+# Docs e lições são Markdown escrito à mão.
+*.md

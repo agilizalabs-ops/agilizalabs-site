@@ -1,34 +1,27 @@
 {
- "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
- "photos": [
-  {
-   "file": "photo-f152504549.jpg",
-   "files": [
-    "photo-f152504549-500.jpg",
-    "photo-f152504549-960.jpg",
-    "photo-f152504549.jpg"
-   ],
-   "id": "f152504549",
-   "alt": "Igreja Matriz - São Bento do Sul - 20201203190743",
-   "by": "Rubens Trindade",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_-_S%C3%A3o_Bento_do_Sul_-_20201203190743.jpg",
-   "source": "Wikimedia Commons"
-  },
-  {
-   "file": "photo-f153162044-960.jpg",
-   "files": [
-    "photo-f153162044-500.jpg",
-    "photo-f153162044-960.jpg"
-   ],
-   "id": "f153162044",
-   "alt": "Casarão São Bento do Sul",
-   "by": "Raquel Ploszaii",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Casar%C3%A3o_S%C3%A3o_Bento_do_Sul.jpg",
-   "source": "Wikimedia Commons"
-  }
- ]
+  "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+  "photos": [
+    {
+      "file": "photo-f152504549.jpg",
+      "files": ["photo-f152504549-500.jpg", "photo-f152504549-960.jpg", "photo-f152504549.jpg"],
+      "id": "f152504549",
+      "alt": "Igreja Matriz - São Bento do Sul - 20201203190743",
+      "by": "Rubens Trindade",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_-_S%C3%A3o_Bento_do_Sul_-_20201203190743.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f153162044-960.jpg",
+      "files": ["photo-f153162044-500.jpg", "photo-f153162044-960.jpg"],
+      "id": "f153162044",
+      "alt": "Casarão São Bento do Sul",
+      "by": "Raquel Ploszaii",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Casar%C3%A3o_S%C3%A3o_Bento_do_Sul.jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
 }

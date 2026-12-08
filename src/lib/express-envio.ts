@@ -62,7 +62,12 @@ export function envioInicial(p: { negocio: string; whatsapp: string }): DadosEnv
     logo: '',
     whatsapp: p.whatsapp,
     instagram: '',
-    horario: diasDaSemana.map(([dia]) => ({ dia, aberto: dia !== 'dom', abre: '08:00', fecha: dia === 'sab' ? '12:00' : '18:00' })),
+    horario: diasDaSemana.map(([dia]) => ({
+      dia,
+      aberto: dia !== 'dom',
+      abre: '08:00',
+      fecha: dia === 'sab' ? '12:00' : '18:00',
+    })),
     atendimento: 'local',
     endereco: '',
     bairros: '',
@@ -76,7 +81,9 @@ const texto = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().sli
 const hora = (v: unknown, padrao: string) => (typeof v === 'string' && /^\d{2}:\d{2}$/.test(v) ? v : padrao);
 /** Só chaves de foto deste pedido (express/<pedido>/<id>): ninguém aponta para a foto de outro cliente. */
 const chaveFoto = (v: unknown, pedidoId: string) =>
-  typeof v === 'string' && v.startsWith(`express/${pedidoId}/`) && /^express\/express-[\w-]+\/[\w-]+$/.test(v) ? v : '';
+  typeof v === 'string' && v.startsWith(`express/${pedidoId}/`) && /^express\/express-[\w-]+\/[\w-]+$/.test(v)
+    ? v
+    : '';
 
 /** Só domínio .com.br, só letras, números e hífen. Devolve sem o .com.br. */
 export function limparDominio(v: unknown) {
@@ -102,16 +109,31 @@ export function limparEnvio(bruto: unknown, base: DadosEnvio, pedidoId: string):
     frase: texto(d.frase, 140),
     ramo,
     cor: typeof d.cor === 'string' && /^#[0-9a-f]{6}$/i.test(d.cor) ? d.cor.toLowerCase() : '',
-    servicos: (lista(d.servicos) as Partial<Servico>[])
-      .slice(0, 30)
-      .map((s) => ({ nome: texto(s?.nome, 80), preco: texto(s?.preco, 30), detalhe: texto(s?.detalhe, 160) })),
-    fotos: lista(d.fotos).map((f) => chaveFoto(f, pedidoId)).filter(Boolean).slice(0, MAX_FOTOS),
+    servicos: (lista(d.servicos) as Partial<Servico>[]).slice(0, 30).map((s) => ({
+      nome: texto(s?.nome, 80),
+      preco: texto(s?.preco, 30),
+      detalhe: texto(s?.detalhe, 160),
+    })),
+    fotos: lista(d.fotos)
+      .map((f) => chaveFoto(f, pedidoId))
+      .filter(Boolean)
+      .slice(0, MAX_FOTOS),
     logo: chaveFoto(d.logo, pedidoId),
-    whatsapp: texto(d.whatsapp, 20).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11),
-    instagram: texto(d.instagram, 40).replace(/^@/, '').replace(/[^\w.]/g, ''),
+    whatsapp: texto(d.whatsapp, 20)
+      .replace(/\D/g, '')
+      .replace(/^55(?=\d{10,11}$)/, '')
+      .slice(0, 11),
+    instagram: texto(d.instagram, 40)
+      .replace(/^@/, '')
+      .replace(/[^\w.]/g, ''),
     horario: diasDaSemana.map(([dia], i) => {
       const h = horarioRecebido.find((x) => x?.dia === dia) ?? base.horario[i];
-      return { dia, aberto: h?.aberto === true, abre: hora(h?.abre, '08:00'), fecha: hora(h?.fecha, '18:00') };
+      return {
+        dia,
+        aberto: h?.aberto === true,
+        abre: hora(h?.abre, '08:00'),
+        fecha: hora(h?.fecha, '18:00'),
+      };
     }),
     atendimento: d.atendimento === 'domicilio' || d.atendimento === 'ambos' ? d.atendimento : 'local',
     endereco: texto(d.endereco, 160),
@@ -127,7 +149,8 @@ export function faltando(d: DadosEnvio) {
   const f: string[] = [];
   if (!d.nome) f.push('o nome do negócio');
   if (!d.ramo) f.push('o ramo');
-  if (!d.servicos.some((s) => s.nome)) f.push(d.ramo === 'loja' ? 'pelo menos 1 produto' : 'pelo menos 1 serviço');
+  if (!d.servicos.some((s) => s.nome))
+    f.push(d.ramo === 'loja' ? 'pelo menos 1 produto' : 'pelo menos 1 serviço');
   if (d.fotos.length < 1) f.push('pelo menos 1 foto');
   if (d.whatsapp.length < 10) f.push('o WhatsApp de atendimento');
   if (d.atendimento !== 'domicilio' && !d.endereco) f.push('o endereço');
@@ -142,7 +165,9 @@ export async function lerEnvio(db: D1Database, pedidoId: string) {
     .prepare('SELECT dados, etapa, enviado_em AS enviadoEm FROM express_envios WHERE pedido_id = ?')
     .bind(pedidoId)
     .first<{ dados: string; etapa: number; enviadoEm: string | null }>();
-  return linha ? { dados: JSON.parse(linha.dados) as DadosEnvio, etapa: linha.etapa, enviadoEm: linha.enviadoEm } : null;
+  return linha
+    ? { dados: JSON.parse(linha.dados) as DadosEnvio, etapa: linha.etapa, enviadoEm: linha.enviadoEm }
+    : null;
 }
 
 export async function salvarEnvio(db: D1Database, pedidoId: string, dados: DadosEnvio, etapa: number) {

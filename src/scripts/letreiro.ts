@@ -17,7 +17,8 @@ export function iniciarLetreiro(): void {
     atual.y += (alvo.y - atual.y) * 0.14;
     letreiro.style.setProperty('--lx', `${atual.x.toFixed(1)}px`);
     letreiro.style.setProperty('--ly', `${atual.y.toFixed(1)}px`);
-    pedido = Math.abs(alvo.x - atual.x) + Math.abs(alvo.y - atual.y) > 0.3 ? requestAnimationFrame(quadro) : 0;
+    pedido =
+      Math.abs(alvo.x - atual.x) + Math.abs(alvo.y - atual.y) > 0.3 ? requestAnimationFrame(quadro) : 0;
   };
 
   letreiro.addEventListener('pointerenter', (e) => {
@@ -26,11 +27,15 @@ export function iniciarLetreiro(): void {
     atual.y = alvo.y = e.clientY - caixa.top;
     letreiro.classList.add('is-aceso');
   });
-  letreiro.addEventListener('pointermove', (e) => {
-    const caixa = letreiro.getBoundingClientRect();
-    alvo.x = e.clientX - caixa.left;
-    alvo.y = e.clientY - caixa.top;
-    if (!pedido) pedido = requestAnimationFrame(quadro);
-  }, { passive: true });
+  letreiro.addEventListener(
+    'pointermove',
+    (e) => {
+      const caixa = letreiro.getBoundingClientRect();
+      alvo.x = e.clientX - caixa.left;
+      alvo.y = e.clientY - caixa.top;
+      if (!pedido) pedido = requestAnimationFrame(quadro);
+    },
+    { passive: true },
+  );
   letreiro.addEventListener('pointerleave', () => letreiro.classList.remove('is-aceso'));
 }

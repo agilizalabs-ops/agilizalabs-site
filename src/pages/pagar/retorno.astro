@@ -15,7 +15,8 @@ const slug = parametros.get('slug');
 let pago = false;
 if (pedido && transacao && slug) {
   try {
-    pago = (await new InfinitePay(env.INFINITEPAY_HANDLE).consultarPagamento({ pedido, transacao, slug })).pago;
+    pago = (await new InfinitePay(env.INFINITEPAY_HANDLE).consultarPagamento({ pedido, transacao, slug }))
+      .pago;
   } catch (erro) {
     console.error(erro);
   }
@@ -28,13 +29,19 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex');
     {pago ? (
       <>
         <h1 class="text-4xl">Pagamento confirmado ✓</h1>
-        <p class="mt-4 text-grafite">Obrigado! Seu site entra no ar em até 1 dia útil e a gente te avisa no WhatsApp.</p>
+        <p class="mt-4 text-grafite">
+          Obrigado! Seu site entra no ar em até 1 dia útil e a gente te avisa no WhatsApp.
+        </p>
       </>
     ) : (
       <>
         <h1 class="text-4xl">Ainda não confirmamos o pagamento</h1>
-        <p class="mt-4 text-grafite">Se você pagou, pode levar alguns instantes. Qualquer dúvida, fala com a gente.</p>
-        <a class="botao-principal mt-8" href={linkWhatsApp('Oi! Fiz o pagamento final e quero confirmar.')}>Falar no WhatsApp</a>
+        <p class="mt-4 text-grafite">
+          Se você pagou, pode levar alguns instantes. Qualquer dúvida, fala com a gente.
+        </p>
+        <a class="botao-principal mt-8" href={linkWhatsApp('Oi! Fiz o pagamento final e quero confirmar.')}>
+          Falar no WhatsApp
+        </a>
       </>
     )}
   </section>

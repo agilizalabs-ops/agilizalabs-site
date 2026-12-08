@@ -12,5 +12,9 @@ const { telas, descricao, class: classe } = Astro.props;
 ---
 
 <div class:list={['telas', classe]} role="img" aria-label={descricao}>
-  {telas.map((t) => <div class="celular celular--grande"><Image src={t} alt="" width={480} /></div>)}
+  {telas.map((t) => (
+    <div class="celular celular--grande">
+      <Image src={t} alt="" width={480} />
+    </div>
+  ))}
 </div>
