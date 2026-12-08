@@ -22,7 +22,9 @@ interface Props {
 const { frente, classeHero = 'palco', descricaoHero, creditos } = Astro.props;
 const p = paginas[frente.id];
 const idEntrega = p.entrega.id ?? 'entrega';
-const linkAcao = linkWhatsApp(`Oi, Carlos! Quero conversar sobre ${frente.nome.toLowerCase()} para a minha empresa.`);
+const linkAcao = linkWhatsApp(
+  `Oi, Carlos! Quero conversar sobre ${frente.nome.toLowerCase()} para a minha empresa.`,
+);
 const outrasFrentes = frentes.filter((f) => f.id !== frente.id);
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
@@ -37,15 +39,25 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 >
   <section class="frente-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap">
-      <a class="frente-trilha t-mono" href="/#possibilidades">← Todas as soluções</a>
+      <a class="frente-trilha t-mono" href="/#possibilidades">
+        ← Todas as soluções
+      </a>
       <div class="grid frente-hero__grid">
         <div class="span-5">
           <p class="cap__n t-mono">01 · {p.kicker}</p>
           <h1 id="hero-h">{p.h1}</h1>
           <p class="frente-hero__lead">{p.lead}</p>
           <div class="btn-row">
-            <a class="btn btn--primary" data-abrir-agenda data-plano={frente.nome} href={linkAcao}>Agendar conversa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
-            <a class="btn btn--secondary" href={`#${idEntrega}`}>Ver o que entra</a>
+            <a class="btn btn--primary" data-abrir-agenda data-plano={frente.nome} href={linkAcao}>
+              Agendar conversa
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </a>
+            <a class="btn btn--secondary" href={`#${idEntrega}`}>
+              Ver o que entra
+            </a>
           </div>
         </div>
         <div class:list={['frente-hero__media span-6 start-7 visual-claro', classeHero]}>
@@ -98,7 +110,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         </ol>
       </div>
       <figure class="develop span-6 start-7" data-moment="picture-develops">
-        <Image src={fotoCarlos} alt="Carlos Miguel Lisboa, idealizador da Agiliza Labs, que conduz cada projeto" width={900} loading="lazy" />
+        <Image
+          src={fotoCarlos}
+          alt="Carlos Miguel Lisboa, idealizador da Agiliza Labs, que conduz cada projeto"
+          width={900}
+          loading="lazy"
+        />
       </figure>
     </div>
   </section>
@@ -125,7 +142,10 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         <div class="outras-frentes__grid">
           {outrasFrentes.map((o, idx) => (
             <a class="outra-card" href={o.href} data-cursor="Abrir">
-              <span class="outra-card__topo t-mono"><span>{num(idx)}</span><span aria-hidden="true">→</span></span>
+              <span class="outra-card__topo t-mono">
+                <span>{num(idx)}</span>
+                <span aria-hidden="true">→</span>
+              </span>
               <span class="outra-card__nome">{o.nome}</span>
               <span class="outra-card__linha">{o.linhaMenu}</span>
             </a>
@@ -135,5 +155,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     </div>
   </section>
 
-  {creditos && <a slot="creditos" class="credits" href={creditos.href}>{creditos.texto}</a>}
+  {creditos && (
+    <a slot="creditos" class="credits" href={creditos.href}>
+      {creditos.texto}
+    </a>
+  )}
 </LayoutLab>

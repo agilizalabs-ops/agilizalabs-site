@@ -14,7 +14,12 @@ const palavras = texto.split(' ');
 <Tag id={id} class:list={['revelar', classe]} data-revelar>
   {palavras.map((p, i) => (
     <>
-      <span class="rv"><span class="rv__p" style={`--i:${i}`}>{p}</span></span>{i < palavras.length - 1 && ' '}
+      <span class="rv">
+        <span class="rv__p" style={`--i:${i}`}>
+          {p}
+        </span>
+      </span>
+      {i < palavras.length - 1 && ' '}
     </>
   ))}
 </Tag>

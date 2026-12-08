@@ -9,11 +9,28 @@ import appProgramacao from '../assets/projetos/programacao.png';
 import appPremios from '../assets/projetos/premios.png';
 ---
 
-<PaginaFrente frente={frentePorId('sistemas')} descricaoHero="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação">
-  <Painel slot="hero" titulo="Robô de notícias" hora="Hoje, 14:00" descricao="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação" itens={robo} />
+<PaginaFrente
+  frente={frentePorId('sistemas')}
+  descricaoHero="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação"
+>
+  <Painel
+    slot="hero"
+    titulo="Robô de notícias"
+    hora="Hoje, 14:00"
+    descricao="Painel do robô de notícias do Jornal Liberdade com matérias aguardando aprovação da redação"
+    itens={robo}
+  />
   <div slot="hero-legenda" class="frente-hero__rodape">
-    <span class="frente-hero__rodape-meta t-mono"><span class="ly-live">Em operação</span><span>Jornal Liberdade</span></span>
+    <span class="frente-hero__rodape-meta t-mono">
+      <span class="ly-live">Em operação</span>
+      <span>Jornal Liberdade</span>
+    </span>
     <span class="frente-hero__rodape-titulo">Robô de notícias com aprovação editorial</span>
   </div>
-  <TelasApp slot="entrega" class="span-6 start-7" telas={[appProgramacao, appPremios]} descricao="Telas de programação e de prêmios do app Android da Nova FM" />
+  <TelasApp
+    slot="entrega"
+    class="span-6 start-7"
+    telas={[appProgramacao, appPremios]}
+    descricao="Telas de programação e de prêmios do app Android da Nova FM"
+  />
 </PaginaFrente>

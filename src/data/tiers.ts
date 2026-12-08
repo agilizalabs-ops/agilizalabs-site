@@ -18,4 +18,5 @@ export const express = {
 };
 
 /** Valor com centavos: R$ 29,90. */
-export const brlCentavos = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\s/, ' ');
+export const brlCentavos = (v: number) =>
+  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\s/, ' ');

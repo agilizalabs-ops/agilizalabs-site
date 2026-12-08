@@ -38,13 +38,15 @@ export const projetos: {
   {
     nome: 'Nova FM 87,5',
     tipo: 'Site e app Android',
-    resumo: 'Site da rádio de São Bento do Sul com player ao vivo, programação, equipe, promoções com inscrição pelo WhatsApp, página para anunciantes e aplicativo próprio para Android.',
+    resumo:
+      'Site da rádio de São Bento do Sul com player ao vivo, programação, equipe, promoções com inscrição pelo WhatsApp, página para anunciantes e aplicativo próprio para Android.',
     link: 'https://novafmsbs.com.br',
   },
   {
     nome: 'Portal de notícias da Nova FM',
     tipo: 'Portal de notícias',
-    resumo: 'Portal de notícias de São Bento do Sul e região, com editorias, busca, player da rádio integrado, espaços para anunciantes e um canal para a comunidade mandar perguntas.',
+    resumo:
+      'Portal de notícias de São Bento do Sul e região, com editorias, busca, player da rádio integrado, espaços para anunciantes e um canal para a comunidade mandar perguntas.',
     link: 'https://portalnovafmsbs.com.br',
   },
   {
@@ -55,14 +57,16 @@ export const projetos: {
   {
     nome: 'LC Pinturas e Reformas',
     tipo: 'Site',
-    resumo: 'Site bilíngue, em português e espanhol, para empresa de pintura de alto padrão do litoral norte de Santa Catarina, com portfólio de obras e pedido de orçamento guiado.',
+    resumo:
+      'Site bilíngue, em português e espanhol, para empresa de pintura de alto padrão do litoral norte de Santa Catarina, com portfólio de obras e pedido de orçamento guiado.',
     link: 'https://lcpinturas.com.br',
     status: 'em desenvolvimento',
   },
   {
     nome: 'ASP São Bento do Sul',
     tipo: 'Portal institucional',
-    resumo: 'Portal da Associação dos Servidores Públicos Municipais de São Bento do Sul, com busca de 107 estabelecimentos conveniados por categoria e bairro, favoritos, eventos, notícias, simulador de mensalidade e pré-cadastro on-line.',
+    resumo:
+      'Portal da Associação dos Servidores Públicos Municipais de São Bento do Sul, com busca de 107 estabelecimentos conveniados por categoria e bairro, favoritos, eventos, notícias, simulador de mensalidade e pré-cadastro on-line.',
     link: 'https://aspsbs.com.br',
   },
 ];

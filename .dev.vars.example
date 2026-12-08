@@ -1,0 +1,12 @@
+# Copie para .dev.vars (fora do Git) para rodar o Worker local. Em produção: `npx wrangler secret put <NOME>`.
+# Valores reais ficam no gerenciador de senhas.
+
+# Chave da API da Anthropic (assistente do site).
+ANTHROPIC_API_KEY=
+# Segredo para criar links de cobrança (scripts/nova-cobranca.ts).
+COBRANCA_SECRET=
+# Conta de serviço do Google com acesso à agenda (horários livres e eventos).
+GOOGLE_SA_EMAIL=
+GOOGLE_SA_KEY=
+# Identificador da conta InfinitePay que recebe os pagamentos.
+INFINITEPAY_HANDLE=

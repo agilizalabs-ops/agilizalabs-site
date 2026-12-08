@@ -21,11 +21,20 @@ export async function assinarCobranca(cobranca: Cobranca, segredo: string): Prom
 }
 
 /** Devolve a cobrança se a assinatura bater e o link não tiver expirado; senão, null. */
-export async function lerCobranca(token: string, segredo: string, agora = new Date()): Promise<Cobranca | null> {
+export async function lerCobranca(
+  token: string,
+  segredo: string,
+  agora = new Date(),
+): Promise<Cobranca | null> {
   const [dados, assinatura] = token.split('.');
   if (!dados || !assinatura) return null;
   try {
-    const valida = await crypto.subtle.verify('HMAC', await chave(segredo), deBase64url(assinatura), codificador.encode(dados));
+    const valida = await crypto.subtle.verify(
+      'HMAC',
+      await chave(segredo),
+      deBase64url(assinatura),
+      codificador.encode(dados),
+    );
     if (!valida) return null;
     const cobranca: Cobranca = JSON.parse(new TextDecoder().decode(deBase64url(dados)));
     return new Date(cobranca.expira) > agora ? cobranca : null;
@@ -36,11 +45,20 @@ export async function lerCobranca(token: string, segredo: string, agora = new Da
 
 async function chave(segredo: string) {
   if (!segredo) throw new Error('COBRANCA_SECRET não configurado.');
-  return crypto.subtle.importKey('raw', codificador.encode(segredo), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+  return crypto.subtle.importKey(
+    'raw',
+    codificador.encode(segredo),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify'],
+  );
 }
 
 function base64url(bytes: Uint8Array) {
-  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
 }
 
 function deBase64url(texto: string) {

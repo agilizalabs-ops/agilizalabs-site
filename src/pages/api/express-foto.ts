@@ -15,15 +15,21 @@ async function pedidoPago(url: URL) {
 }
 
 export const POST: APIRoute = async ({ request, url }) => {
-  if (!(await env.LIMITE_EXPRESS.limit({ key: `foto:${(url.searchParams.get('codigo') ?? '').slice(0, 32)}` })).success) return Response.json({ erro: 'Muitas fotos seguidas. Espere um minuto.' }, { status: 429 });
+  if (
+    !(await env.LIMITE_EXPRESS.limit({ key: `foto:${(url.searchParams.get('codigo') ?? '').slice(0, 32)}` }))
+      .success
+  )
+    return Response.json({ erro: 'Muitas fotos seguidas. Espere um minuto.' }, { status: 429 });
 
   const pedido = await pedidoPago(url);
   if (!pedido) return Response.json({ erro: 'Link inválido.' }, { status: 404 });
 
   const tipo = request.headers.get('Content-Type') ?? '';
-  if (!TIPOS.includes(tipo)) return Response.json({ erro: 'Mande uma foto em JPG, PNG ou WebP.' }, { status: 415 });
+  if (!TIPOS.includes(tipo))
+    return Response.json({ erro: 'Mande uma foto em JPG, PNG ou WebP.' }, { status: 415 });
   const bytes = await request.arrayBuffer();
-  if (bytes.byteLength === 0 || bytes.byteLength > LIMITE_BYTES) return Response.json({ erro: 'Essa foto é grande demais. Tente outra.' }, { status: 413 });
+  if (bytes.byteLength === 0 || bytes.byteLength > LIMITE_BYTES)
+    return Response.json({ erro: 'Essa foto é grande demais. Tente outra.' }, { status: 413 });
 
   const chave = `express/${pedido.id}/${crypto.randomUUID()}`;
   await env.EXPRESS_FOTOS.put(chave, bytes, { metadata: { tipo } });
@@ -36,5 +42,7 @@ export const GET: APIRoute = async ({ url }) => {
   if (!pedido || !chave.startsWith(`express/${pedido.id}/`)) return new Response(null, { status: 404 });
   const { value, metadata } = await env.EXPRESS_FOTOS.getWithMetadata<{ tipo: string }>(chave, 'arrayBuffer');
   if (!value) return new Response(null, { status: 404 });
-  return new Response(value, { headers: { 'Content-Type': metadata?.tipo ?? 'image/jpeg', 'Cache-Control': 'private, max-age=86400' } });
+  return new Response(value, {
+    headers: { 'Content-Type': metadata?.tipo ?? 'image/jpeg', 'Cache-Control': 'private, max-age=86400' },
+  });
 };

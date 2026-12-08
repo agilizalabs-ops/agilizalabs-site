@@ -73,7 +73,8 @@ async function programa(gl: WebGL2RenderingContext): Promise<WebGLProgram | null
   gl.linkProgram(p);
   const paralelo = gl.getExtension('KHR_parallel_shader_compile');
   if (paralelo) {
-    while (!gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR)) await new Promise(requestAnimationFrame);
+    while (!gl.getProgramParameter(p, paralelo.COMPLETION_STATUS_KHR))
+      await new Promise(requestAnimationFrame);
   }
   return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
 }
@@ -85,7 +86,12 @@ function porSoftware(gl: WebGL2RenderingContext): boolean {
 }
 
 async function acender(tela: HTMLCanvasElement): Promise<void> {
-  const gl = tela.getContext('webgl2', { antialias: false, premultipliedAlpha: true, alpha: true, powerPreference: 'low-power' });
+  const gl = tela.getContext('webgl2', {
+    antialias: false,
+    premultipliedAlpha: true,
+    alpha: true,
+    powerPreference: 'low-power',
+  });
   if (!gl || porSoftware(gl)) return;
   const prog = await programa(gl);
   if (!prog) return;
@@ -110,7 +116,11 @@ async function acender(tela: HTMLCanvasElement): Promise<void> {
   const medir = () => {
     const w = Math.max(1, Math.round(tela.clientWidth * escala));
     const hh = Math.max(1, Math.round(tela.clientHeight * escala));
-    if (tela.width !== w || tela.height !== hh) { tela.width = w; tela.height = hh; gl.viewport(0, 0, w, hh); }
+    if (tela.width !== w || tela.height !== hh) {
+      tela.width = w;
+      tela.height = hh;
+      gl.viewport(0, 0, w, hh);
+    }
   };
   const desenhar = (agora: number) => {
     gl.uniform2f(uR, tela.width, tela.height);
@@ -120,18 +130,29 @@ async function acender(tela: HTMLCanvasElement): Promise<void> {
   const laco = (agora: number) => {
     pedido = 0;
     if (!visivel || document.hidden) return;
-    if (mouse || agora - ultimo > 31) { ultimo = agora; desenhar(agora); }
+    if (mouse || agora - ultimo > 31) {
+      ultimo = agora;
+      desenhar(agora);
+    }
     pedido = requestAnimationFrame(laco);
   };
-  const retomar = () => { if (!parado && !pedido && visivel && !document.hidden) pedido = requestAnimationFrame(laco); };
+  const retomar = () => {
+    if (!parado && !pedido && visivel && !document.hidden) pedido = requestAnimationFrame(laco);
+  };
 
   medir();
   desenhar(performance.now());
   tela.classList.add('is-pronta');
   tela.closest('.chao-noite')?.classList.add('aurora-viva');
-  new ResizeObserver(() => { medir(); if (parado) desenhar(performance.now()); }).observe(tela);
+  new ResizeObserver(() => {
+    medir();
+    if (parado) desenhar(performance.now());
+  }).observe(tela);
   if (parado) return;
-  new IntersectionObserver(([e]) => { visivel = e.isIntersecting; retomar(); }).observe(tela);
+  new IntersectionObserver(([e]) => {
+    visivel = e.isIntersecting;
+    retomar();
+  }).observe(tela);
   document.addEventListener('visibilitychange', retomar);
   retomar();
 }
@@ -140,10 +161,13 @@ async function acender(tela: HTMLCanvasElement): Promise<void> {
 export function iniciarAurora(): void {
   const tela = document.querySelector<HTMLCanvasElement>('[data-aurora]');
   if (!tela || !('IntersectionObserver' in window)) return;
-  const vigia = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    vigia.disconnect();
-    void acender(tela);
-  }, { rootMargin: '150% 0px' });
+  const vigia = new IntersectionObserver(
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      vigia.disconnect();
+      void acender(tela);
+    },
+    { rootMargin: '150% 0px' },
+  );
   vigia.observe(tela);
 }

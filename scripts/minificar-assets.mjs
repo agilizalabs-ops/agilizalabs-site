@@ -23,7 +23,12 @@ for await (const caminho of arquivos(PASTA)) {
   const codigo = await readFile(caminho, 'utf8');
   const loader = extname(caminho) === '.css' ? 'css' : 'js';
   // format esm só para JS: mantém import/export e import.meta.url como estão.
-  const { code } = await transform(codigo, { loader, minify: true, target: 'es2022', ...(loader === 'js' ? { format: 'esm' } : {}) });
+  const { code } = await transform(codigo, {
+    loader,
+    minify: true,
+    target: 'es2022',
+    ...(loader === 'js' ? { format: 'esm' } : {}),
+  });
   await writeFile(caminho, code);
   antes += codigo.length;
   depois += code.length;

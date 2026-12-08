@@ -23,7 +23,11 @@ const envio = pago && pedido && mesmoNavegador(Astro.request, pedido) ? linkEnvi
 Astro.response.headers.set('X-Robots-Tag', 'noindex');
 ---
 
-<Layout title="Pagamento do Express | Agiliza Labs" description="Retorno do pagamento do Agiliza Express." semAssistente>
+<Layout
+  title="Pagamento do Express | Agiliza Labs"
+  description="Retorno do pagamento do Agiliza Express."
+  semAssistente
+>
   <section class="conteudo max-w-xl py-16" data-pago={String(pago)} data-pedido={pedido?.id ?? ''}>
     {pago && pedido && envio ? (
       <ExpressProximosPassos negocio={pedido.negocio} linkEnvio={envio} />
@@ -31,14 +35,23 @@ Astro.response.headers.set('X-Robots-Tag', 'noindex');
       <>
         <p class="text-sm font-semibold uppercase tracking-wide text-lima-escura">Pagamento confirmado ✓</p>
         <h1 class="mt-2 text-4xl">Sua vaga está garantida!</h1>
-        <p class="mt-4 text-grafite">Por segurança, o link para montar o seu site só abre no aparelho em que você fez o pedido. Se trocou de navegador, a gente te manda o link pelo WhatsApp.</p>
-        <a class="botao-principal mt-8" href={linkWhatsApp(mensagemExpress(pedido))}>Pedir o link no WhatsApp</a>
+        <p class="mt-4 text-grafite">
+          Por segurança, o link para montar o seu site só abre no aparelho em que você fez o pedido. Se trocou
+          de navegador, a gente te manda o link pelo WhatsApp.
+        </p>
+        <a class="botao-principal mt-8" href={linkWhatsApp(mensagemExpress(pedido))}>
+          Pedir o link no WhatsApp
+        </a>
       </>
     ) : (
       <>
         <h1 class="text-4xl">Ainda não confirmamos o pagamento</h1>
-        <p class="mt-4 text-grafite">Se você pagou, pode levar alguns instantes. Atualize esta página ou fale com a gente.</p>
-        <a class="botao-principal mt-8" href={linkWhatsApp(mensagemExpress(pedido))}>Falar no WhatsApp</a>
+        <p class="mt-4 text-grafite">
+          Se você pagou, pode levar alguns instantes. Atualize esta página ou fale com a gente.
+        </p>
+        <a class="botao-principal mt-8" href={linkWhatsApp(mensagemExpress(pedido))}>
+          Falar no WhatsApp
+        </a>
       </>
     )}
   </section>

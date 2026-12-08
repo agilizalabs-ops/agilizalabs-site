@@ -4,13 +4,19 @@ import type { Frente } from '../data/frentes';
 import type { Duvida } from '../data/paginas';
 
 const empresa = { '@id': `${site.url}/#empresa` };
-const areaAtendida = ['São Bento do Sul', 'Rio Negrinho', 'Campo Alegre', 'Mafra', 'Joinville'].map((name) => ({ '@type': 'City', name }));
+const areaAtendida = ['São Bento do Sul', 'Rio Negrinho', 'Campo Alegre', 'Mafra', 'Joinville'].map(
+  (name) => ({ '@type': 'City', name }),
+);
 
 export function perguntasFrequentes(duvidas: Duvida[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: duvidas.map((d) => ({ '@type': 'Question', name: d.p, acceptedAnswer: { '@type': 'Answer', text: d.r } })),
+    mainEntity: duvidas.map((d) => ({
+      '@type': 'Question',
+      name: d.p,
+      acceptedAnswer: { '@type': 'Answer', text: d.r },
+    })),
   };
 }
 

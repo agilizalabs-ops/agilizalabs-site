@@ -66,10 +66,13 @@ export class InfinitePay {
         price: item.valorCentavos,
         quantity: item.quantidade ?? 1,
       })),
-      ...(cliente && { customer: semVazios({ name: cliente.nome, email: cliente.email, phone_number: cliente.telefone }) }),
+      ...(cliente && {
+        customer: semVazios({ name: cliente.nome, email: cliente.email, phone_number: cliente.telefone }),
+      }),
     });
 
-    if (typeof dados.url !== 'string') throw new Error(`Resposta sem URL de checkout: ${JSON.stringify(dados)}`);
+    if (typeof dados.url !== 'string')
+      throw new Error(`Resposta sem URL de checkout: ${JSON.stringify(dados)}`);
     return dados.url;
   }
 
@@ -96,7 +99,8 @@ export class InfinitePay {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(corpo),
     });
-    if (!resposta.ok) throw new Error(`InfinitePay ${caminho} respondeu ${resposta.status}: ${await resposta.text()}`);
+    if (!resposta.ok)
+      throw new Error(`InfinitePay ${caminho} respondeu ${resposta.status}: ${await resposta.text()}`);
     return resposta.json();
   }
 }

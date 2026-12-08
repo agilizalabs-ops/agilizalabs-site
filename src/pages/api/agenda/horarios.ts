@@ -12,9 +12,18 @@ export const GET: APIRoute = async () => {
   if (!conta) return Response.json({ erro: 'Agenda ainda não configurada.' }, { status: 503 });
   try {
     const agora = Date.now();
-    const dias = horariosLivres(agora, await ocupados(conta, agora, agora + (agenda.diasAFrente + 1) * 86_400_000));
+    const dias = horariosLivres(
+      agora,
+      await ocupados(conta, agora, agora + (agenda.diasAFrente + 1) * 86_400_000),
+    );
     return Response.json(
-      { dias, proximos: dias.flatMap((d) => d.horarios.map((h) => ({ ...h, rotulo: `${d.rotulo}, ${h.hora}` }))).slice(0, 3), formatos: agenda.formatos },
+      {
+        dias,
+        proximos: dias
+          .flatMap((d) => d.horarios.map((h) => ({ ...h, rotulo: `${d.rotulo}, ${h.hora}` })))
+          .slice(0, 3),
+        formatos: agenda.formatos,
+      },
       { headers: { 'Cache-Control': 'no-store' } },
     );
   } catch (erro) {

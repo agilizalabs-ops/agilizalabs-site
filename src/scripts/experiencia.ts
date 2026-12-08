@@ -84,9 +84,14 @@ function camadasNaRolagem(): void {
     secao.dataset.ativa = String(vez);
     acender(vez);
   };
-  const pedir = () => { if (!pedido) pedido = requestAnimationFrame(atualizar); };
+  const pedir = () => {
+    if (!pedido) pedido = requestAnimationFrame(atualizar);
+  };
   addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', () => { vezAtual = -2; pedir(); });
+  addEventListener('resize', () => {
+    vezAtual = -2;
+    pedir();
+  });
   fixa.addEventListener('change', pedir);
   atualizar();
 }
@@ -111,7 +116,10 @@ function desenharConector(secao: HTMLElement) {
     const ex = alvo.left - base.left + alvo.width * 0.06;
     const ey = alvo.top + alvo.height * 0.56 - base.top;
     const mx = sx + Math.max(24, (ex - sx) * 0.45);
-    linha.setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} H${mx.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`);
+    linha.setAttribute(
+      'd',
+      `M${sx.toFixed(1)} ${sy.toFixed(1)} H${mx.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}`,
+    );
     ponto.setAttribute('cx', ex.toFixed(1));
     ponto.setAttribute('cy', ey.toFixed(1));
     if (performance.now() < ate) requestAnimationFrame(() => posicionar(item, placa));
@@ -171,13 +179,18 @@ function galeriaNaRolagem(): void {
       o.style.setProperty('--foco', foco.toFixed(3));
       o.style.setProperty('--nevoa', nevoa.toFixed(3));
       o.classList.toggle('is-passou', rel > -170);
-      if (foco > melhor) { melhor = foco; vez = i; }
+      if (foco > melhor) {
+        melhor = foco;
+        vez = i;
+      }
     });
     if (vez === ativa) return;
     ativa = vez;
     obras.forEach((o, i) => o.classList.toggle('is-ativa', i === vez));
   };
-  const pedir = () => { if (!pedido) pedido = requestAnimationFrame(atualizar); };
+  const pedir = () => {
+    if (!pedido) pedido = requestAnimationFrame(atualizar);
+  };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
   andar.addEventListener('change', pedir);
@@ -202,10 +215,19 @@ function possibilidades(): void {
   const passarPorCima = matchMedia('(hover: hover) and (pointer: fine)');
   for (const aba of abas) {
     aba.addEventListener('click', () => abrir(aba));
-    aba.addEventListener('pointerenter', () => { if (passarPorCima.matches) abrir(aba); });
+    aba.addEventListener('pointerenter', () => {
+      if (passarPorCima.matches) abrir(aba);
+    });
     aba.addEventListener('keydown', (e) => {
       const i = abas.indexOf(aba);
-      const proxima = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+      const proxima = {
+        ArrowDown: i + 1,
+        ArrowRight: i + 1,
+        ArrowUp: i - 1,
+        ArrowLeft: i - 1,
+        Home: 0,
+        End: abas.length - 1,
+      }[e.key];
       if (proxima === undefined) return;
       e.preventDefault();
       abrir(abas[(proxima + abas.length) % abas.length], true);
@@ -223,7 +245,13 @@ function saidaDaAbertura(): void {
     const s = Math.min(1, Math.max(0, scrollY / Math.max(1, abertura.offsetHeight)));
     abertura.style.setProperty('--saida', s.toFixed(4));
   };
-  addEventListener('scroll', () => { if (!pedido) pedido = requestAnimationFrame(atualizar); }, { passive: true });
+  addEventListener(
+    'scroll',
+    () => {
+      if (!pedido) pedido = requestAnimationFrame(atualizar);
+    },
+    { passive: true },
+  );
   atualizar();
 }
 

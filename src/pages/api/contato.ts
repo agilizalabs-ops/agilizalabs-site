@@ -6,11 +6,13 @@ import { textoAceite } from '../../data/conteudo';
 
 export const prerender = false;
 
-const texto = (v: unknown, min: number, max: number) => (typeof v === 'string' && v.trim().length >= min && v.trim().length <= max ? v.trim() : null);
+const texto = (v: unknown, min: number, max: number) =>
+  typeof v === 'string' && v.trim().length >= min && v.trim().length <= max ? v.trim() : null;
 
 export const POST: APIRoute = async ({ request }) => {
   const ip = request.headers.get('CF-Connecting-IP') ?? 'local';
-  if (!(await env.LIMITE_CHAT.limit({ key: ip })).success) return Response.json({ erro: 'Espere um minuto e tente de novo.' }, { status: 429 });
+  if (!(await env.LIMITE_CHAT.limit({ key: ip })).success)
+    return Response.json({ erro: 'Espere um minuto e tente de novo.' }, { status: 429 });
 
   const dados = (await request.json().catch(() => ({}))) as Record<string, unknown>;
   const nome = texto(dados.nome, 2, 80);
@@ -32,7 +34,15 @@ export const POST: APIRoute = async ({ request }) => {
     .slice(-8)
     .map((m) => `${m.role === 'user' ? 'Visitante' : 'IA'}: ${m.content}`)
     .join('\n');
-  const contato = { conversaId, nome: nome!, whatsapp: whatsapp!, email: email!, tipoNegocio: tipoNegocio!, aceiteTexto: textoAceite, resumo };
+  const contato = {
+    conversaId,
+    nome: nome!,
+    whatsapp: whatsapp!,
+    email: email!,
+    tipoNegocio: tipoNegocio!,
+    aceiteTexto: textoAceite,
+    resumo,
+  };
 
   await salvarContato(env.DB, contato);
   try {

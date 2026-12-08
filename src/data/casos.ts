@@ -36,9 +36,16 @@ export const casos: Caso[] = [
     endereco: 'novafmsbs.com.br',
     tela: novafm,
     contexto: 'Rádio de São Bento do Sul, ouvida na cidade e por quem mora longe dela.',
-    desafio: 'Levar a programação ao vivo, as promoções e os anunciantes para o celular, sem depender de uma rede social.',
+    desafio:
+      'Levar a programação ao vivo, as promoções e os anunciantes para o celular, sem depender de uma rede social.',
     solucao: 'Site próprio com o player sempre à mão e um aplicativo Android com a mesma marca.',
-    funcoes: ['Player ao vivo', 'Programação', 'Promoções pelo WhatsApp', 'Página para anunciantes', 'App Android'],
+    funcoes: [
+      'Player ao vivo',
+      'Programação',
+      'Promoções pelo WhatsApp',
+      'Página para anunciantes',
+      'App Android',
+    ],
   },
   {
     id: 'asp',
@@ -49,9 +56,18 @@ export const casos: Caso[] = [
     endereco: 'aspsbs.com.br',
     tela: asp,
     contexto: 'Associação dos Servidores Públicos Municipais de São Bento do Sul, fundada em 1979.',
-    desafio: 'Reunir 107 estabelecimentos conveniados, eventos, notícias e o pré-cadastro de novos sócios num site rápido no celular.',
-    solucao: 'Portal com busca de convênios por categoria e bairro, favoritos salvos no aparelho, simulador de mensalidade e pré-cadastro on-line.',
-    funcoes: ['Busca de 107 convênios', 'Filtros por categoria e bairro', 'Meus favoritos', 'Simulador de mensalidade', 'Pré-cadastro on-line', 'Acessibilidade e contraste'],
+    desafio:
+      'Reunir 107 estabelecimentos conveniados, eventos, notícias e o pré-cadastro de novos sócios num site rápido no celular.',
+    solucao:
+      'Portal com busca de convênios por categoria e bairro, favoritos salvos no aparelho, simulador de mensalidade e pré-cadastro on-line.',
+    funcoes: [
+      'Busca de 107 convênios',
+      'Filtros por categoria e bairro',
+      'Meus favoritos',
+      'Simulador de mensalidade',
+      'Pré-cadastro on-line',
+      'Acessibilidade e contraste',
+    ],
   },
   {
     id: 'serra',
@@ -62,8 +78,10 @@ export const casos: Caso[] = [
     endereco: 'vempraserra-previa.agilizalabs.workers.dev',
     tela: serra,
     contexto: 'As 14 cidades do Planalto Norte catarinense reunidas num guia só.',
-    desafio: 'Mostrar a região inteira de um jeito que ajude o visitante a decidir para onde ir e quanto tempo leva.',
-    solucao: 'Um mapa de satélite em 3D com busca, tempo de carro entre as cidades e um roteiro montado pelo próprio visitante.',
+    desafio:
+      'Mostrar a região inteira de um jeito que ajude o visitante a decidir para onde ir e quanto tempo leva.',
+    solucao:
+      'Um mapa de satélite em 3D com busca, tempo de carro entre as cidades e um roteiro montado pelo próprio visitante.',
     funcoes: ['Mapa de satélite em 3D', 'Busca', 'Tempo de carro', 'Meu roteiro'],
   },
   {
@@ -75,9 +93,16 @@ export const casos: Caso[] = [
     endereco: 'salvados-previa.agilizalabs.workers.dev',
     tela: salvados,
     contexto: 'Produtos de leilão conferidos em Jaraguá do Sul e vendidos com retirada no local.',
-    desafio: 'Vender peça a peça, cada uma num estado diferente, sem que o cliente se surpreenda na retirada.',
+    desafio:
+      'Vender peça a peça, cada uma num estado diferente, sem que o cliente se surpreenda na retirada.',
     solucao: 'Catálogo organizado por container, com a condição de cada peça, carrinho e grupo de ofertas.',
-    funcoes: ['Containers como categorias', 'Condição de cada peça', 'Carrinho', 'Grupo de ofertas', 'Retirada no local'],
+    funcoes: [
+      'Containers como categorias',
+      'Condição de cada peça',
+      'Carrinho',
+      'Grupo de ofertas',
+      'Retirada no local',
+    ],
   },
   {
     id: 'superfm',
@@ -109,8 +134,12 @@ export interface Obra {
 export const obras: Obra[] = [
   { ...pegar('novafm'), texto: solucaoDe('novafm') },
   {
-    id: 'portal', nome: 'Portal de notícias da Nova FM', tipo: 'Portal de notícias', status: 'no ar',
-    link: 'https://portalnovafmsbs.com.br', tela: portal,
+    id: 'portal',
+    nome: 'Portal de notícias da Nova FM',
+    tipo: 'Portal de notícias',
+    status: 'no ar',
+    link: 'https://portalnovafmsbs.com.br',
+    tela: portal,
     texto: 'Editorias, busca, player da rádio integrado e espaço para anunciantes.',
   },
   { ...pegar('asp'), texto: solucaoDe('asp') },
@@ -129,7 +158,13 @@ function solucaoDe(id: string) {
 }
 
 /** Projetos sem tela no hall: lista compacta. */
-export const outrosCasos: { nome: string; tipo: string; status: StatusCaso; resumo: string; link?: string }[] = [
+export const outrosCasos: {
+  nome: string;
+  tipo: string;
+  status: StatusCaso;
+  resumo: string;
+  link?: string;
+}[] = [
   {
     nome: 'Jornal Liberdade',
     tipo: 'Automação com IA',

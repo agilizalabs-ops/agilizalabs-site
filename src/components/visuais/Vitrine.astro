@@ -16,8 +16,22 @@ const carga = prioridade ? 'eager' : 'lazy';
 ---
 
 <div class="janela" role="img" aria-label={descricao}>
-  <span class="janela__barra" aria-hidden="true"><i></i><i></i><i></i><b>{endereco}</b></span>
-  <Image src={tela} alt="" width={1100} class="janela__tela" loading={carga} fetchpriority={prioridade ? 'high' : undefined} />
+  <span class="janela__barra" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+    <b>{endereco}</b>
+  </span>
+  <Image
+    src={tela}
+    alt=""
+    width={1100}
+    class="janela__tela"
+    loading={carga}
+    fetchpriority={prioridade ? 'high' : undefined}
+  />
 </div>
-<div class="celular" aria-hidden="true"><Image src={celular} alt="" width={360} loading={carga} /></div>
+<div class="celular" aria-hidden="true">
+  <Image src={celular} alt="" width={360} loading={carga} />
+</div>
 <slot />
