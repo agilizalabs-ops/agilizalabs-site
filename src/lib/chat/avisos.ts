@@ -68,7 +68,7 @@ export function avisarAgendamento(env: Env, a: { quando: string; formato: string
 
 const MOTIVO_LEGIVEL: Record<string, string> = {
   preco: 'Preço',
-  qual_tier: 'Qual tipo de site',
+  qual_tier: 'Qual frente ou projeto',
   prazo: 'Prazo',
   pagamento: 'Pagamento',
   seo: 'SEO e Google',

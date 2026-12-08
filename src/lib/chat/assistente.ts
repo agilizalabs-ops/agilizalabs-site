@@ -2,7 +2,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
-import { instrucoes, MOTIVOS } from './conhecimento';
+import { instrucoes, MOTIVOS, FRENTES_SUGERIDAS } from './conhecimento';
 
 export type Mensagem = { role: 'user' | 'assistant'; content: string };
 
@@ -11,7 +11,7 @@ const Resposta = z.object({
   motivo: z.enum(MOTIVOS),
   sabe_responder: z.boolean(),
   oferecer_contato: z.boolean(),
-  tier_sugerido: z.enum(['presenca', 'institucional', 'conteudo', 'loja', 'nenhum']),
+  frente_sugerida: z.enum(FRENTES_SUGERIDAS),
 });
 export type RespostaAssistente = z.infer<typeof Resposta>;
 

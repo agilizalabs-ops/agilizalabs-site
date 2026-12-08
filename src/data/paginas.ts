@@ -1,6 +1,9 @@
 // Texto das páginas de cada frente (/sites, /sistemas, /atendimento-whatsapp, /google-e-meta).
-// Sem preço na página: o valor sai por escrito depois da conversa. As dúvidas viram FAQPage no JSON-LD.
+// Sem tabela de preço: a faixa vem das dúvidas (src/data/oferta.ts) e o valor exato sai por escrito depois da conversa.
+// As dúvidas viram FAQPage no JSON-LD.
 import type { Frente } from './frentes';
+import { agenda } from './agenda';
+import { oferta, brl } from './oferta';
 
 export interface Item {
   nome: string;
@@ -21,12 +24,12 @@ export interface PaginaFrente {
   duvidas: Duvida[];
 }
 
-/** O caminho de todo projeto, igual nas quatro frentes. */
+/** O caminho de todo projeto, igual nas quatro frentes (e na IA). Posicionamento de 07/12/2026. */
 export const passosProjeto: Item[] = [
-  { nome: 'Conversa de 15 minutos', texto: 'Por vídeo, pessoalmente ou no WhatsApp. Você conta o que trava; eu anoto o que a empresa faz e quem é o cliente.' },
-  { nome: 'Escopo, valor e prazo por escrito', texto: 'Você recebe o que será feito e a data de entrega. Com a entrada, a produção começa.' },
-  { nome: 'Você aprova funcionando', texto: 'A prévia chega num link com dois botões: aprovar ou pedir uma correção. O restante só é cobrado depois.' },
-  { nome: 'No ar, com suporte', texto: 'Depois da aprovação, vai ao ar. Suporte pelo WhatsApp com resposta em até 4 horas úteis.' },
+  { nome: `Conversa de ${agenda.duracaoMinutos} minutos`, texto: 'Por vídeo, pessoalmente ou no WhatsApp. Você conta onde a empresa trava, e a gente já fala de valores.' },
+  { nome: 'Você vê funcionando antes de decidir', texto: `Em site e automação simples, eu mostro uma prévia. Em sistema maior, faço o Mapa da operação: ${oferta.mapa.semanas} semanas olhando a rotina por dentro, com a tela principal desenhada.` },
+  { nome: 'Proposta em 3 opções', texto: 'Escopo, valor, prazo e mensalidade por escrito. Você escolhe, e com a entrada a produção começa.' },
+  { nome: 'No ar, e eu continuo junto', texto: 'O restante só é cobrado depois que você aprova a entrega. Depois, a mensalidade mantém tudo no ar e evoluindo, com suporte em até 4 horas úteis.' },
 ];
 
 export const paginas: Record<Frente['id'], PaginaFrente> = {
@@ -35,7 +38,7 @@ export const paginas: Record<Frente['id'], PaginaFrente> = {
     descricao: 'Sites sob medida em São Bento do Sul (SC): rápidos no celular, com SEO local, Google Perfil e dados estruturados que o Google e as buscas com IA leem.',
     kicker: 'No ar em até 1 dia útil depois da aprovação',
     h1: 'Sites sob medida em São Bento do Sul',
-    lead: 'Rápidos no celular, achados no Google e lidos pelas buscas com IA. Você aprova a prévia funcionando antes de pagar o restante.',
+    lead: 'Rápidos no celular, achados no Google e lidos pelas buscas com IA. Você vê a prévia funcionando antes de decidir.',
     entrega: {
       h2: 'O que entra em todo site da Agiliza',
       intro: 'Feito do zero para a sua empresa, sem modelo pronto, e preparado para ser encontrado.',
@@ -48,12 +51,12 @@ export const paginas: Record<Frente['id'], PaginaFrente> = {
       ],
     },
     duvidas: [
-      { p: 'Quanto custa um site?', r: 'Depende do tamanho e do que o site precisa fazer. Na conversa de 15 minutos definimos o escopo e você recebe o valor por escrito, sem compromisso.' },
+      { p: 'Quanto custa um site?', r: `Um site institucional começa em ${brl(oferta.projetoAPartirDe)}, com mensalidade a partir de ${brl(oferta.mensalidadeAPartirDe)} para manter no ar, cuidar do Google Perfil e fazer pequenas alterações. O valor exato vem por escrito, em 3 opções, depois da conversa.` },
       { p: 'E se eu não gostar do layout do site?', r: 'Você pede uma correção antes de aprovar. O restante só é cobrado depois que você clica em "Aprovar".' },
       { p: 'Vocês garantem primeiro lugar no Google?', r: 'Não. Ninguém controla a posição, e quem promete está chutando. O que fazemos é o trabalho que o Google e as buscas com IA usam para escolher quem mostrar.' },
       { p: 'Em quanto tempo o site fica pronto?', r: 'O prazo vem por escrito na proposta conforme o escopo. Depois que você aprova a prévia funcionando, o site entra no ar em até 1 dia útil.' },
       { p: 'O site já vem pronto para o Google e para as IAs?', r: 'Sim. Títulos com o serviço e a cidade, dados estruturados, sitemap e cadastro no Google e no Bing, que alimenta a busca do ChatGPT.' },
-      { p: 'Consigo mudar textos e fotos depois?', r: 'Sim. É só mandar pelo WhatsApp: o suporte responde em até 4 horas úteis.' },
+      { p: 'Consigo mudar textos e fotos depois?', r: `Sim. A mensalidade inclui até ${oferta.alteracoesPorMes} alterações pequenas por mês, pedidas pelo WhatsApp, com resposta em até 4 horas úteis.` },
     ],
   },
   sistemas: {
@@ -61,7 +64,7 @@ export const paginas: Record<Frente['id'], PaginaFrente> = {
     descricao: 'Sistemas web, apps Android e robôs com IA feitos sob medida em São Bento do Sul (SC) para tirar trabalho repetido da rotina da sua empresa.',
     kicker: 'Robô de notícias e app Android em produção',
     h1: 'Sistemas, apps e automações sob medida',
-    lead: 'Painéis, apps e robôs com IA que tiram trabalho repetido da rotina. Uma pessoa aprova o que importa, e você vê funcionando antes de pagar o restante.',
+    lead: 'Painéis, apps e robôs com IA que tiram trabalho repetido da rotina. Uma pessoa aprova o que importa, e você vê funcionando antes de decidir.',
     entrega: {
       h2: 'O que a Agiliza Labs automatiza na sua empresa',
       intro: 'Começa pelo trabalho que mais toma tempo da equipe e cresce aos poucos.',
@@ -78,7 +81,8 @@ export const paginas: Record<Frente['id'], PaginaFrente> = {
       { p: 'Funciona no celular?', r: 'Sim. Os painéis abrem no navegador do computador e do celular; quando faz sentido, o sistema vira app Android, como o da Nova FM.' },
       { p: 'Dá para integrar com o que eu já uso?', r: 'Na maioria dos casos, sim: planilhas, WhatsApp, e-mail e sistemas com API. Na conversa vemos o que a sua empresa usa hoje.' },
       { p: 'Onde o sistema fica hospedado?', r: 'Na Cloudflare ou na Hostinger, conforme o projeto. Você não precisa ter servidor.' },
-      { p: 'Quanto custa e quanto tempo leva?', r: 'Depende do escopo. Depois da conversa, o valor e o prazo vêm por escrito, e você acompanha cada entrega por um link.' },
+      { p: 'Como sai o orçamento de um sistema?', r: `Pelo Mapa da operação: em ${oferta.mapa.semanas} semanas eu acompanho a rotina por dentro e entrego o fluxo de hoje e o proposto, a tela principal desenhada e a proposta em 3 opções. O Mapa custa ${brl(oferta.mapa.preco)}, pago antes, e sai do valor do projeto se você fechar em até ${oferta.mapa.creditoDias} dias. O documento fica com você de qualquer jeito.` },
+      { p: 'Quanto custa um sistema?', r: `Os sistemas começam em ${brl(oferta.sistemaAPartirDe)}, pagos em 3 etapas conforme as entregas, com mensalidade para manter e evoluir. O prazo fica no contrato, e você acompanha cada entrega por um link.` },
     ],
   },
   whatsapp: {
@@ -104,7 +108,7 @@ export const paginas: Record<Frente['id'], PaginaFrente> = {
       { p: 'O atendente do WhatsApp funciona fora do horário?', r: 'Sim. Ele responde a qualquer hora e deixa para a equipe, no próximo expediente, o que precisa de uma pessoa.' },
       { p: 'Posso mandar promoções para os clientes?', r: 'Pode, para quem autorizou receber, com mensagens aprovadas pela Meta. É assim que o número continua saudável.' },
       { p: 'E se a IA não souber responder?', r: 'Ela não inventa: avisa que vai chamar uma pessoa e passa a conversa para a equipe, com o histórico.' },
-      { p: 'Quanto custa?', r: 'Depende do volume de conversas e do que o atendente precisa fazer. A Meta cobra à parte algumas mensagens enviadas pela empresa. Você sai da conversa com o valor por escrito.' },
+      { p: 'Quanto custa?', r: 'Depende do volume de conversas e do que o atendente precisa fazer. A Meta cobra à parte algumas mensagens, e esse custo é repassado sem margem, na conta da sua empresa. Você recebe o valor por escrito, em 3 opções, depois da conversa.' },
     ],
   },
   'google-meta': {
