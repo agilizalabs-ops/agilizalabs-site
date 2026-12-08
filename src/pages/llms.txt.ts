@@ -4,6 +4,8 @@ import { site, projetos } from '../config';
 import { frentes } from '../data/frentes';
 import { paginas } from '../data/paginas';
 import { duvidasHome } from '../data/conteudo';
+import { agenda } from '../data/agenda';
+import { respostaPreco } from '../data/oferta';
 
 const url = (caminho: string) => new URL(caminho, site.url).href;
 
@@ -17,7 +19,8 @@ export const GET: APIRoute = () => {
     `- Contato: WhatsApp +${site.whatsapp}, ${site.email}, ${url('/')}`,
     `- Perfis oficiais: Google Perfil (${site.googlePerfil}), Instagram (https://instagram.com/${site.instagram}), Facebook (${site.facebook})`,
     `- CNPJ: ${site.cnpj}`,
-    '- Processo: conversa inicial de 15 minutos, escopo e valor por escrito, prévia funcionando aprovada pelo cliente antes do pagamento final.',
+    `- Processo: conversa de ${agenda.duracaoMinutos} minutos; prévia funcionando antes da decisão (em sistemas maiores, o Mapa da operação, pago e abatido do projeto); proposta em 3 opções; o restante só depois da entrega aprovada; mensalidade para manter e evoluir.`,
+    `- Investimento: ${respostaPreco}`,
     '- Diferencial técnico: infraestrutura em Cloudflare e Hostinger, SEO preparado para Google e IAs (dados estruturados Schema.org, NAP consistente e llms.txt) e automação de WhatsApp exclusivamente pela API oficial da Meta.',
     '',
     '## Serviços',

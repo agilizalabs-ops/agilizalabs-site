@@ -32,7 +32,7 @@ export const POST: APIRoute = async ({ request }) => {
     const r = await responder(historico, { chave: env.ANTHROPIC_API_KEY, modelo: env.IA_MODELO, esforco: env.IA_ESFORCO });
     conversa.mensagens = [...historico, { role: 'assistant', content: r.resposta }];
     await salvarResposta(env.DB, conversa, r, Date.now() - inicio);
-    return Response.json({ conversaId: conversa.id, resposta: r.resposta, oferecerContato: r.oferecer_contato, tier: r.tier_sugerido });
+    return Response.json({ conversaId: conversa.id, resposta: r.resposta, oferecerContato: r.oferecer_contato, frente: r.frente_sugerida });
   } catch (erro) {
     console.error(erro);
     return Response.json({ conversaId: conversa.id, resposta: FALHA, oferecerContato: true, falhou: true });

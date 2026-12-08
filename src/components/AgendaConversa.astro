@@ -231,7 +231,7 @@ import { linkWhatsApp } from '../config';
 
     private async abrir(plano: string, linkReserva: string, inicioDesejado = '') {
       this.plano = plano;
-      $(this, '[data-plano]').textContent = plano ? `Seu plano: ${plano}` : '15 minutos para entender o cenário do seu negócio.';
+      $(this, '[data-plano]').textContent = plano ? `Seu plano: ${plano}` : '30 minutos para entender onde a sua empresa trava.';
       $<HTMLAnchorElement>(this, '[data-whatsapp]').href = linkReserva?.startsWith('https://wa.me') ? linkReserva : `https://wa.me/5547984182023`;
       for (const s of ['[data-form]', '[data-falhou]', '[data-pronto]', '[data-rodape]', '[data-etapa-dados]']) $(this, s).setAttribute('hidden', '');
       $(this, '[data-carregando]').removeAttribute('hidden');

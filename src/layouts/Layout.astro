@@ -6,7 +6,7 @@ import logoEscuro from '../assets/agiliza-labs-negativo.svg?raw';
 import { site, linkWhatsApp } from '../config';
 import ChatAgiliza from '../components/ChatAgiliza.astro';
 import AgendaConversa from '../components/AgendaConversa.astro';
-import { tiers } from '../data/tiers';
+import { oferta, brl } from '../data/oferta';
 
 interface Props {
   title: string;
@@ -24,8 +24,7 @@ const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), site.url).
 // ?v= muda a cada nova og-image, para WhatsApp e redes buscarem a imagem de novo em vez de usar o cache
 const imagem = new URL('/og-image.png?v=3', site.url).href;
 
-const setups = tiers.flatMap((t) => t.formas.flatMap((f) => [f.setup, f.setupAte ?? f.setup]));
-const faixaDePreco = `R$ ${Math.min(...setups).toLocaleString('pt-BR')} a R$ ${Math.max(...setups).toLocaleString('pt-BR')}`;
+const faixaDePreco = `${brl(oferta.projetoAPartirDe)} a ${brl(oferta.faixaComum[1])}`;
 
 const dadosEstruturados = {
   '@context': 'https://schema.org',

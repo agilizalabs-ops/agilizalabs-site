@@ -16,8 +16,8 @@ const embutido = prompt || Astro.props.embutido === true;
 const sugestoes = prompt
   ? []
   : embutido
-    ? ['Quanto custa um site?', 'Vocês fazem atendimento no WhatsApp?', 'Como funciona o pagamento?']
-    : ['Quanto custa um site?', 'Qual é o tipo certo para mim?', 'Como funciona o pagamento?'];
+    ? ['Quanto custa?', 'Como funciona com a API oficial?', 'Vejo funcionando antes?']
+    : ['Quanto custa um projeto?', 'Por onde eu começo?', 'Vejo funcionando antes?'];
 // Embutido, os botões seguem o par de botões da página (kit da taste-skill); flutuante, o estilo próprio do chat.
 const classeSugestao = embutido ? 'btn btn--secondary btn--sm' : 'sugestao';
 const classeAtalho = embutido ? 'btn btn--secondary btn--sm' : 'atalho';
@@ -47,22 +47,23 @@ const classePainel = prompt
     </header>}
 
     <div data-mensagens class={prompt ? 'prompt__conversa' : 'flex-1 space-y-3 overflow-y-auto px-4 py-4'} data-lenis-prevent aria-live="polite">
-      {!prompt && <p class="bolha ia">Oi! Sou a IA da Agiliza. Posso te ajudar a escolher o tipo de site, ver preços ou entender como funciona. O que você faz?</p>}
+      {!prompt && <p class="bolha ia">Oi! Sou a IA da Agiliza. Posso te ajudar a ver por onde começar, quanto custa e como funciona. O que mais trava hoje na sua empresa?</p>}
       <div data-sugestoes class="flex flex-wrap gap-2">
         {sugestoes.map((s) => <button type="button" class={classeSugestao} data-sugestao={s}>{s}</button>)}
       </div>
 
       <form data-contato hidden class="space-y-2 rounded-2xl border border-tinta/15 bg-white p-4" novalidate>
-        <p class="font-medium">O Carlos te manda a proposta no WhatsApp</p>
+        <p class="font-medium">O Carlos te chama no WhatsApp para a conversa</p>
         <input name="nome" autocomplete="name" required placeholder="Seu nome" class="campo" />
         <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="WhatsApp com DDD" class="campo" />
         <input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="E-mail" class="campo" />
-        <input name="tipoNegocio" list="tipos-negocio" autocomplete="organization-title" required placeholder="Seu negócio (ex.: manicure, oficina)" class="campo" />
+        <input name="tipoNegocio" list="tipos-negocio" autocomplete="organization-title" required placeholder="Sua empresa (ex.: oficina, clínica, indústria)" class="campo" />
         <datalist id="tipos-negocio">
-          <option value="Autônomo de serviços"></option>
           <option value="Empresa com endereço e equipe"></option>
-          <option value="Portal, rádio ou blog"></option>
+          <option value="Indústria ou distribuidora"></option>
+          <option value="Portal, rádio ou associação"></option>
           <option value="Loja que vende produtos"></option>
+          <option value="Autônomo de serviços"></option>
         </datalist>
         <label class="flex items-start gap-2 text-sm text-grafite">
           <input name="aceite" type="checkbox" class="mt-1 h-4 w-4 shrink-0 accent-tinta" />
@@ -70,7 +71,7 @@ const classePainel = prompt
         </label>
         <p data-erro-contato class="text-sm text-red-700" role="alert"></p>
         <div class="flex gap-2 pt-1">
-          <button type="submit" class="botao-principal flex-1 py-2.5">Quero a proposta</button>
+          <button type="submit" class="botao-principal flex-1 py-2.5">Quero conversar</button>
           <button type="button" data-cancelar class="botao-secundario py-2.5">Agora não</button>
         </div>
       </form>

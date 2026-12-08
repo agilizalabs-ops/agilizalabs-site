@@ -15,14 +15,13 @@ export const site = {
   email: 'contato@agilizalabs.com.br',
   cnpj: '59.816.068/0001-96',
   horario: 'Segunda a sexta, das 8h às 18h',
-  fundadores: { total: 6, preenchidas: 0, prazo: '15/12/2026' },
 };
 
 if (site.whatsapp.startsWith('5500')) {
   console.warn('[config] Número de WhatsApp ainda é o de exemplo. Edite src/config.ts antes de publicar.');
 }
 
-export function linkWhatsApp(mensagem = 'Oi! Vi o site da Agiliza Labs e quero um diagnóstico grátis.') {
+export function linkWhatsApp(mensagem = 'Oi! Vi o site da Agiliza Labs e quero marcar uma conversa.') {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
